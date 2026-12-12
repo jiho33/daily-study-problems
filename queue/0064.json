@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "if 뒤의 세미콜론",
+   "difficulty": "쉬움",
+   "topic": "if 문",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 33도 이상일 때만 폭염 주의를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n현재 21도\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int temp = 21;\n    if (temp >= 33);\n        printf(\"폭염 주의\\n\");\n    printf(\"현재 %d도\\n\", temp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`if (temp >= 33);`의 세미콜론이 빈 문장이 되어 if의 몸체가 끝나요. 다음 printf는 항상 실행돼요. 세미콜론을 지워요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int temp = 21;\n    if (temp >= 33)\n        printf(\"폭염 주의\\n\");\n    printf(\"현재 %d도\\n\", temp);\n    return 0;\n}\n",
+   "explanation": "들여쓰기는 컴파일러에게 아무 의미가 없어요."
+  },
+  {
+   "title": "switch로 학점 함수",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "함수 작성",
+   "question": "점수(0~100)를 받아 90 이상 'A', 80 이상 'B', 70 이상 'C', 60 이상 'D', 나머지 'F'를 돌려주는 함수 `char grade(int score)`를 switch 문으로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n82:B 43:F 19:F 44:F\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int s[] = {82, 43, 19, 44};\n    for (int i = 0; i < 4; i++)\n        printf(\"%d:%c \", s[i], grade(s[i]));\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "char grade(int score) {\n    switch (score / 10) {\n    case 10:\n    case 9: return 'A';\n    case 8: return 'B';\n    case 7: return 'C';\n    case 6: return 'D';\n    default: return 'F';\n    }\n}\n",
+   "explanation": "score / 10으로 십의 자리를 구하면 case 상수로 나눌 수 있어요. 100점은 10이 되므로 case 10도 필요해요."
+  },
+  {
+   "title": "break가 빠진 switch",
+   "difficulty": "보통",
+   "topic": "switch",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 1, x = 0;\n    switch (n) {\n    case 1: x += 1;\n    case 2: x += 2; break;\n    case 3: x += 3;\n    default: x += 10;\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "break가 없으면 아래 case로 계속 내려가며 실행돼요(fall through). 일치하는 case가 없으면 default로 가요.",
+   "answer": "`3`"
+  }
+ ]
+}

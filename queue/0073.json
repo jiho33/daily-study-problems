@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터의 멤버 접근",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수에 10점을 더하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nJung 79\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p.score += 10;\n}\nint main(void) {\n    struct student s = {\"Jung\", 69};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p는 포인터라 . 연산자를 쓸 수 없어요. `p->score += 10;`(또는 `(*p).score`)으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p->score += 10;\n}\nint main(void) {\n    struct student s = {\"Jung\", 69};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "explanation": "구조체 변수는 ., 구조체 포인터는 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "공용체",
+   "difficulty": "보통",
+   "topic": "공용체",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (리틀 엔디언 PC 기준)",
+   "code": "#include <stdio.h>\nunion data {\n    int i;\n    char c;\n    double d;\n};\nint main(void) {\n    union data u;\n    printf(\"%zu\\n\", sizeof(u));\n    u.d = 3.5;\n    u.i = 81;\n    printf(\"%d %c\\n\", u.i, u.c);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "공용체는 모든 멤버가 같은 메모리를 함께 써서 크기는 가장 큰 멤버(double, 8바이트)와 같아요. 마지막에 넣은 i의 낮은 바이트가 c로 보여요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "8\n81 Q",
+   "answer_lang": "text"
+  },
+  {
+   "title": "최고점 학생 찾기",
+   "difficulty": "보통",
+   "topic": "구조체 배열과 포인터",
+   "type": "함수 작성",
+   "question": "구조체 배열에서 점수가 가장 높은 학생의 주소를 돌려주는 함수 `struct student *top(struct student s[], int n)`을 작성하시오. 구조체는 `struct student { char name[10]; int score; };`예요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nCho 98\nChoi 85\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct student { char name[10]; int score; };\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    struct student s[5] = {{\"Lee\", 82}, {\"Kang\", 50}, {\"Choi\", 85}, {\"Cho\", 98}, {\"Park\", 78}};\n    struct student *p = top(s, 5);\n    printf(\"%s %d\\n\", p->name, p->score);\n    p->score = 0;\n    p = top(s, 5);\n    printf(\"%s %d\\n\", p->name, p->score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "struct student *top(struct student s[], int n) {\n    struct student *best = &s[0];\n    for (int i = 1; i < n; i++)\n        if (s[i].score > best->score) best = &s[i];\n    return best;\n}\n",
+   "explanation": "가장 높은 원소의 주소를 저장해 두고 돌려줘요. 주소를 돌려주므로 main에서 그 학생의 점수를 바꿀 수 있어요."
+  }
+ ]
+}

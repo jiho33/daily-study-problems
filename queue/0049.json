@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "if else if로 학점 매기기",
+   "difficulty": "쉬움",
+   "topic": "if else if",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int s[] = {66, 59, 85, 89};\n    for (int i = 0; i < 4; i++) {\n        if (s[i] >= 90) printf(\"A\");\n        else if (s[i] >= 80) printf(\"B\");\n        else if (s[i] >= 70) printf(\"C\");\n        else if (s[i] >= 60) printf(\"D\");\n        else printf(\"F\");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "위에서부터 검사해서 처음 참인 조건 하나만 실행돼요. 그래서 아래쪽 조건에는 '90 미만'을 다시 쓰지 않아도 돼요.",
+   "answer": "`DFBB`"
+  },
+  {
+   "title": "범위 조건 쓰기",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수가 90~100이면 A를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nA 아님\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int score = 57;\n    if (90 <= score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`90 <= score <= 100`은 (90 <= score)의 결과 0이나 1을 100과 비교하므로 항상 참이에요. `score >= 90 && score <= 100`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int score = 57;\n    if (score >= 90 && score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "explanation": "C에는 수학처럼 연결된 비교가 없어요. 두 조건을 &&로 이어야 해요."
+  },
+  {
+   "title": "윤년 조건",
+   "difficulty": "보통",
+   "topic": "논리 연산자",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n2023 평년\n1900 평년\n2000 윤년\n2028 윤년\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int y[] = {2023, 1900, 2000, 2028};\n    for (int i = 0; i < 4; i++) {\n        if ((y[i] % 4 == 0 && y[i] __①__) __②__ y[i] __③__)\n            printf(\"%d 윤년\\n\", y[i]);\n        else\n            printf(\"%d 평년\\n\", y[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `% 100 != 0`  ② `||`  ③ `% 400 == 0`",
+   "explanation": "4로 나누어떨어지되 100으로는 안 나누어떨어지거나, 400으로 나누어떨어지면 윤년이에요."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "문자 개수 세기",
+   "difficulty": "쉬움",
+   "topic": "문자열과 포인터",
+   "type": "함수 작성",
+   "question": "문자열 s에서 문자 c가 나오는 횟수를 돌려주는 함수 `int count_char(const char *s, char c)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\ns: 1\ni: 1\nl: 1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    const char *s = \"banana split\";\n    printf(\"s: %d\\n\", count_char(s, 's'));\n    printf(\"i: %d\\n\", count_char(s, 'i'));\n    printf(\"l: %d\\n\", count_char(s, 'l'));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_char(const char *s, char c) {\n    int n = 0;\n    for (; *s; s++)\n        if (*s == c) n++;\n    return n;\n}\n",
+   "explanation": "포인터 s를 '\\0'까지 옮기며 *s가 c와 같을 때 세요."
+  },
+  {
+   "title": "strcmp의 결과",
+   "difficulty": "보통",
+   "topic": "문자열 비교",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (sign은 양수면 1, 0이면 0, 음수면 -1)",
+   "code": "#include <stdio.h>\n#include <string.h>\nint sign(int x) { return (x > 0) - (x < 0); }\nint main(void) {\n    printf(\"%d \", sign(strcmp(\"apple\", \"apply\")));\n    printf(\"%d \", sign(strcmp(\"Zoo\", \"apple\")));\n    printf(\"%d \", sign(strcmp(\"b\", \"abc\")));\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strcmp는 처음 다른 글자의 아스키 코드로 비교해요. 대문자는 소문자보다 코드가 작고, 앞부분이 같으면 짧은 쪽이 작아요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "-1 -1 1 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "strcpy 직접 만들기",
+   "difficulty": "보통",
+   "topic": "문자열과 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\nhello\n```\n",
+   "code": "#include <stdio.h>\nvoid my_strcpy(char *dst, const char *src) {\n    while (__①__) {\n        __②__\n        dst++;\n        src++;\n    }\n    __③__\n}\nint main(void) {\n    char buf[20];\n    my_strcpy(buf, \"hello\");\n    printf(\"%s\\n\", buf);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `*src != '\\0'`  ② `*dst = *src;`  ③ `*dst = '\\0';`",
+   "explanation": "'\\0' 전까지 한 글자씩 복사한 뒤, 마지막에 '\\0'을 직접 붙여야 문자열이 끝나요."
+  }
+ ]
+}

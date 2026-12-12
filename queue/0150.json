@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "잘못된 파일 모드",
+   "difficulty": "쉬움",
+   "topic": "fopen",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 파일에 39를 쓰고 다시 읽어 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n39\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"r\");\n    fprintf(fp, \"%d\\n\", 39);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "쓰려는 파일을 \"r\"로 열었어요. 파일이 없으면 NULL이 되고, 있어도 쓸 수 없어요. 처음 fopen을 \"w\"로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"w\");\n    fprintf(fp, \"%d\\n\", 39);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "explanation": "fopen이 NULL을 돌려주는지 검사하는 습관을 들이면 이런 실수를 바로 찾을 수 있어요."
+  },
+  {
+   "title": "fgetc로 문자 세기",
+   "difficulty": "보통",
+   "topic": "fgetc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    FILE *fp = fopen(\"t.txt\", \"w\");\n    fputs(\"one two three\\nfour five\\n\", fp);\n    fclose(fp);\n    fp = fopen(\"t.txt\", \"r\");\n    int c, ch = 0, ln = 0, alpha = 0;\n    while ((c = fgetc(fp)) != EOF) {\n        ch++;\n        if (c == '\\n') ln++;\n        if (isalpha(c)) alpha++;\n    }\n    fclose(fp);\n    printf(\"%d %d %d\\n\", ch, ln, alpha);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fgetc는 한 글자씩 읽고 끝에서 EOF를 돌려줘요. EOF와 비교하려면 c를 char가 아닌 int로 선언해야 해요.",
+   "answer": "`24 2 19`"
+  },
+  {
+   "title": "구조체를 이진 파일에 저장",
+   "difficulty": "어려움",
+   "topic": "fwrite, fread",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (일반적인 64비트 PC)",
+   "code": "#include <stdio.h>\ntypedef struct { char name[10]; int score; } Rec;\nint main(void) {\n    Rec r[3] = {{\"Kim\", 69}, {\"Park\", 64}, {\"Yoon\", 95}}, x;\n    FILE *fp = fopen(\"rec.bin\", \"wb\");\n    fwrite(r, sizeof(Rec), 3, fp);\n    fclose(fp);\n    fp = fopen(\"rec.bin\", \"rb\");\n    fseek(fp, sizeof(Rec) * 1, SEEK_SET);\n    fread(&x, sizeof(Rec), 1, fp);\n    fclose(fp);\n    printf(\"%s %d %zu\\n\", x.name, x.score, sizeof(Rec));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체 크기만큼 건너뛰면 원하는 레코드를 바로 읽을 수 있어요(임의 접근). Rec는 10바이트 + 패딩 2 + int 4 = 16바이트예요.",
+   "answer": "`Park 64 16`"
+  }
+ ]
+}

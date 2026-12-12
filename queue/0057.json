@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "strlen 직접 만들기",
+   "difficulty": "쉬움",
+   "topic": "문자열",
+   "type": "함수 작성",
+   "question": "strlen을 쓰지 않고 문자열 길이를 돌려주는 함수 `int my_strlen(const char *s)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n1\n7\n13\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d\\n\", my_strlen(\"a\"));\n    printf(\"%d\\n\", my_strlen(\"pointer\"));\n    printf(\"%d\\n\", my_strlen(\"C programming\"));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int my_strlen(const char *s) {\n    int n = 0;\n    while (s[n] != '\\0') n++;\n    return n;\n}\n",
+   "explanation": "'\\0'이 나올 때까지 센 개수가 길이예요."
+  },
+  {
+   "title": "strlen과 sizeof",
+   "difficulty": "보통",
+   "topic": "문자열 길이",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (64비트 환경)",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[] = \"Seoul\";\n    char b[11] = \"Seoul\";\n    char *p = \"Seoul\";\n    printf(\"%zu %zu\\n\", strlen(a), sizeof(a));\n    printf(\"%zu %zu\\n\", strlen(b), sizeof(b));\n    printf(\"%zu %zu\\n\", strlen(p), sizeof(p));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strlen은 '\\0' 앞까지의 글자 수, sizeof는 배열 전체 바이트 수예요. 포인터의 sizeof는 주소 크기(64비트에서 8)예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "5 6\n5 11\n5 8",
+   "answer_lang": "text"
+  },
+  {
+   "title": "문자열 상수 바꾸기",
+   "difficulty": "보통",
+   "topic": "문자열 상수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 첫 글자를 대문자로 바꿔 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nHello\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    char *s = \"hello\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "문자열 상수는 읽기 전용 메모리에 있어서 바꾸면 실행 오류가 날 수 있어요. `char s[] = \"hello\";`처럼 배열로 선언해요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    char s[] = \"hello\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "explanation": "char 배열은 문자열을 복사해 두기 때문에 고칠 수 있어요."
+  }
+ ]
+}

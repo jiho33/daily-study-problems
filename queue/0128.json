@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "전역 변수와 지역 변수",
+   "difficulty": "쉬움",
+   "topic": "전역 변수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint total = 0;\nvoid add(int k) {\n    total += k;\n}\nvoid reset_local(void) {\n    int total = 100;\n    total++;\n}\nint main(void) {\n    for (int i = 1; i <= 2; i++) add(i);\n    reset_local();\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "add는 전역 total을 바꾸지만, reset_local의 total은 이름만 같은 지역 변수라 전역에 영향이 없어요.",
+   "answer": "`3`"
+  },
+  {
+   "title": "자동 변수와 정적 변수",
+   "difficulty": "쉬움",
+   "topic": "변수의 기억 부류",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nvoid count(void) {\n    int a = 0;\n    static int s = 0;\n    a++;\n    s++;\n    printf(\"a=%d s=%d\\n\", a, s);\n}\nint main(void) {\n    for (int i = 0; i < 3; i++) count();\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "자동 변수 a는 호출마다 새로 만들어져 0에서 시작하고, 정적 변수 s는 값이 계속 유지돼요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "a=1 s=1\na=1 s=2\na=1 s=3",
+   "answer_lang": "text"
+  },
+  {
+   "title": "재귀로 2진수 출력",
+   "difficulty": "어려움",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "양의 정수 n을 2진수로 출력하는 함수 `void print_bin(int n)`을 재귀로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n10011101\n10100\n1101\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    print_bin(157); printf(\"\\n\");\n    print_bin(20); printf(\"\\n\");\n    print_bin(13); printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "void print_bin(int n) {\n    if (n >= 2) print_bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n",
+   "explanation": "나머지를 출력하기 전에 몫을 먼저 재귀로 출력하면 윗자리부터 순서대로 찍혀요."
+  }
+ ]
+}

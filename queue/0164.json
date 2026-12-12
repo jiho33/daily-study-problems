@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "연결 리스트의 길이와 합",
+   "difficulty": "보통",
+   "topic": "연결 리스트",
+   "type": "함수 작성",
+   "question": "연결 리스트의 노드 값 합을 돌려주고, 노드 개수는 *len에 저장하는 함수 `int list_sum(Node *head, int *len)`을 작성하시오. 노드는 `typedef struct node { int data; struct node *next; } Node;`예요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4 28\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct node { int data; struct node *next; } Node;\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int v[] = {9, 8, 6, 5};\n    Node *head = NULL;\n    for (int i = 0; i < (int)(sizeof(v) / sizeof(v[0])); i++) {\n        Node *n = malloc(sizeof(Node));\n        n->data = v[i];\n        n->next = head;\n        head = n;\n    }\n    int len;\n    int s = list_sum(head, &len);\n    printf(\"%d %d\\n\", len, s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int list_sum(Node *head, int *len) {\n    int s = 0;\n    *len = 0;\n    for (Node *p = head; p != NULL; p = p->next) {\n        s += p->data;\n        (*len)++;\n    }\n    return s;\n}\n",
+   "explanation": "head부터 p = p->next로 따라가다 NULL이 되면 끝이에요. (*len)++처럼 괄호를 꼭 써야 해요."
+  },
+  {
+   "title": "구조체 배열 동적 할당",
+   "difficulty": "보통",
+   "topic": "동적 메모리와 구조체",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct { char name[10]; int score; } Student;\nint main(void) {\n    const char *names[] = {\"Kim\", \"Park\", \"Kang\", \"Lee\"};\n    int scores[] = {75, 74, 98, 91};\n    Student *s = malloc(sizeof(Student) * 4);\n    for (int i = 0; i < 4; i++) {\n        strcpy(s[i].name, names[i]);\n        (s + i)->score = scores[i] + i;\n    }\n    for (int i = 4 - 1; i >= 0; i--) printf(\"%s:%d \", s[i].name, s[i].score);\n    printf(\"\\n\");\n    free(s);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "s[i].score와 (s + i)->score는 같은 원소예요. i를 더해서 저장했고, 거꾸로 출력해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "Lee:94 Kang:100 Park:75 Kim:75 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "연결 리스트 앞에 넣기",
+   "difficulty": "보통",
+   "topic": "연결 리스트",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct node { int data; struct node *next; } Node;\nNode *push_front(Node *head, int v) {\n    Node *n = malloc(sizeof(Node));\n    n->data = v;\n    n->next = head;\n    return n;\n}\nint main(void) {\n    int v[] = {10, 39, 27, 3, 1};\n    Node *head = NULL;\n    for (int i = 0; i < (int)(sizeof(v) / sizeof(v[0])); i++)\n        head = push_front(head, v[i]);\n    int sum = 0;\n    for (Node *p = head; p != NULL; p = p->next) {\n        printf(\"%d \", p->data);\n        sum += p->data;\n    }\n    printf(\"| %d\\n\", sum);\n    while (head) { Node *t = head; head = head->next; free(t); }\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "매번 새 노드를 맨 앞에 붙이므로 넣은 순서와 반대로 출력돼요.",
+   "answer": "`1 3 27 39 10 | 80`"
+  }
+ ]
+}

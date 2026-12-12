@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "calloc의 초기값",
+   "difficulty": "쉬움",
+   "topic": "calloc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = (int *)calloc(4, sizeof(int));\n    a[3] = 7;\n    a[2] += 3;\n    for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "calloc은 malloc과 달리 할당한 메모리를 모두 0으로 채워요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 0 3 7 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "등차수열 배열 만들기",
+   "difficulty": "보통",
+   "topic": "동적 메모리",
+   "type": "함수 작성",
+   "question": "start부터 step씩 커지는 n개의 정수를 동적 할당한 배열에 담아 돌려주는 함수 `int *make_seq(int start, int step, int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4 6 8 10 12 14 \n5 9 13 17\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int *a;\n    a = make_seq(4, 2, 6);\n    for (int i = 0; i < 6; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    a = make_seq(5, 4, 4);\n    for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int *make_seq(int start, int step, int n) {\n    int *a = malloc(sizeof(int) * n);\n    if (a == NULL) return NULL;\n    for (int i = 0; i < n; i++) a[i] = start + step * i;\n    return a;\n}\n",
+   "explanation": "함수 안에서 malloc한 메모리는 함수가 끝나도 남아서 주소를 돌려줄 수 있어요. free는 다 쓴 쪽(main)이 해요."
+  },
+  {
+   "title": "realloc으로 늘리기",
+   "difficulty": "보통",
+   "topic": "realloc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 3);\n    for (int i = 0; i < 3; i++) a[i] = i * i;\n    int *tmp = realloc(a, sizeof(int) * 8);\n    if (tmp == NULL) { free(a); return 1; }\n    a = tmp;\n    for (int i = 3; i < 8; i++) a[i] = -i;\n    for (int i = 0; i < 8; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "realloc은 기존 값을 유지한 채 크기를 바꿔요. 실패하면 NULL을 돌려주므로 임시 포인터로 받아야 원래 메모리를 잃지 않아요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 1 4 -3 -4 -5 -6 -7 ",
+   "answer_lang": "text"
+  }
+ ]
+}

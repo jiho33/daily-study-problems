@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "크기를 늘리다 잃어버린 값",
+   "difficulty": "보통",
+   "topic": "realloc",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 0부터 7까지의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n28\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    for (int i = 0; i < 4; i++) a[i] = i;\n    a = malloc(sizeof(int) * 8);\n    for (int i = 4; i < 8; i++) a[i] = i;\n    int sum = 0;\n    for (int i = 0; i < 8; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "크기를 늘릴 때 malloc을 다시 부르면 새 메모리가 생겨 앞의 값이 사라지고, 원래 메모리는 해제할 방법이 없어져요(메모리 누수). `a = realloc(a, sizeof(int) * 8);`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    for (int i = 0; i < 4; i++) a[i] = i;\n    a = realloc(a, sizeof(int) * 8);\n    for (int i = 4; i < 8; i++) a[i] = i;\n    int sum = 0;\n    for (int i = 0; i < 8; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    free(a);\n    return 0;\n}\n",
+   "explanation": "realloc은 기존 내용을 유지한 채 크기를 바꿔 줘요."
+  },
+  {
+   "title": "연결 리스트 앞에 넣기",
+   "difficulty": "보통",
+   "topic": "연결 리스트",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct node { int data; struct node *next; } Node;\nNode *push_front(Node *head, int v) {\n    Node *n = malloc(sizeof(Node));\n    n->data = v;\n    n->next = head;\n    return n;\n}\nint main(void) {\n    int v[] = {30, 13, 3, 48};\n    Node *head = NULL;\n    for (int i = 0; i < (int)(sizeof(v) / sizeof(v[0])); i++)\n        head = push_front(head, v[i]);\n    int sum = 0;\n    for (Node *p = head; p != NULL; p = p->next) {\n        printf(\"%d \", p->data);\n        sum += p->data;\n    }\n    printf(\"| %d\\n\", sum);\n    while (head) { Node *t = head; head = head->next; free(t); }\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "매번 새 노드를 맨 앞에 붙이므로 넣은 순서와 반대로 출력돼요.",
+   "answer": "`48 3 13 30 | 94`"
+  },
+  {
+   "title": "등차수열 배열 만들기",
+   "difficulty": "보통",
+   "topic": "동적 메모리",
+   "type": "함수 작성",
+   "question": "start부터 step씩 커지는 n개의 정수를 동적 할당한 배열에 담아 돌려주는 함수 `int *make_seq(int start, int step, int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n2 6 10 \n4 8 12 16 20 24\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int *a;\n    a = make_seq(2, 4, 3);\n    for (int i = 0; i < 3; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    a = make_seq(4, 4, 6);\n    for (int i = 0; i < 6; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int *make_seq(int start, int step, int n) {\n    int *a = malloc(sizeof(int) * n);\n    if (a == NULL) return NULL;\n    for (int i = 0; i < n; i++) a[i] = start + step * i;\n    return a;\n}\n",
+   "explanation": "함수 안에서 malloc한 메모리는 함수가 끝나도 남아서 주소를 돌려줄 수 있어요. free는 다 쓴 쪽(main)이 해요."
+  }
+ ]
+}

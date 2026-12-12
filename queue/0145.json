@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "괄호 없는 매크로",
+   "difficulty": "보통",
+   "topic": "매크로 함수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 (x+1)의 제곱과 100 ÷ x²을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n25\n6\n```\n",
+   "code": "#include <stdio.h>\n#define SQUARE(n) n * n\nint main(void) {\n    int x = 4;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`#define SQUARE(n) ((n) * (n))`처럼 인자와 전체를 괄호로 감싸요.",
+   "answer_code": "#include <stdio.h>\n#define SQUARE(n) ((n) * (n))\nint main(void) {\n    int x = 4;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "explanation": "SQUARE(x + 1)은 x + 1 * x + 1로, 100 / SQUARE(x)는 100 / x * x로 바뀌어 연산 순서가 달라져요."
+  },
+  {
+   "title": "void 포인터",
+   "difficulty": "보통",
+   "topic": "void 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nvoid show(void *p, char type) {\n    if (type == 'i') printf(\"%d\\n\", *(int *)p);\n    else if (type == 'd') printf(\"%.2f\\n\", *(double *)p);\n    else printf(\"%c\\n\", *(char *)p);\n}\nint main(void) {\n    int i = 45;\n    double d = 1.5;\n    char c = 'Q';\n    show(&d, 'd');\n    show(&c, 'c');\n    show(&i, 'i');\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "void 포인터는 어떤 주소든 받을 수 있지만, 값을 읽으려면 원래 자료형의 포인터로 바꿔야 해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "1.50\nQ\n45",
+   "answer_lang": "text"
+  },
+  {
+   "title": "# 연산자와 ## 연산자",
+   "difficulty": "어려움",
+   "topic": "매크로 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define SHOW(x) printf(#x \" = %d\\n\", x)\n#define CAT(a, b) a##b\nint main(void) {\n    int n1 = 6, n2 = 3;\n    SHOW(n1 * n2);\n    SHOW(CAT(n, 2) + 1);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "#x는 인자를 문자열로 바꾸고, a##b는 두 토큰을 붙여 하나의 이름으로 만들어요. CAT(n, 2)는 n2가 돼요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "n1 * n2 = 18\nCAT(n, 2) + 1 = 4",
+   "answer_lang": "text"
+  }
+ ]
+}

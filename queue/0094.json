@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "범위 조건 쓰기",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수가 90~100이면 A를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nA 아님\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int score = 83;\n    if (90 <= score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`90 <= score <= 100`은 (90 <= score)의 결과 0이나 1을 100과 비교하므로 항상 참이에요. `score >= 90 && score <= 100`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int score = 83;\n    if (score >= 90 && score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "explanation": "C에는 수학처럼 연결된 비교가 없어요. 두 조건을 &&로 이어야 해요."
+  },
+  {
+   "title": "switch로 계절 출력",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int months[] = {8, 9, 2, 6};\n    for (int i = 0; i < 4; i++) {\n        switch (months[i]) {\n        case 3: case 4: case 5: printf(\"봄 \"); break;\n        case 6: case 7: case 8: printf(\"여름 \"); break;\n        case 9: case 10: case 11: printf(\"가을 \"); break;\n        default: printf(\"겨울 \");\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "case를 여러 개 이어 쓰면 그중 하나만 맞아도 같은 문장을 실행해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "여름 가을 겨울 여름 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "윤년 조건",
+   "difficulty": "보통",
+   "topic": "논리 연산자",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n2023 평년\n1996 윤년\n2028 윤년\n2100 평년\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int y[] = {2023, 1996, 2028, 2100};\n    for (int i = 0; i < 4; i++) {\n        if ((y[i] % 4 == 0 && y[i] __①__) __②__ y[i] __③__)\n            printf(\"%d 윤년\\n\", y[i]);\n        else\n            printf(\"%d 평년\\n\", y[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `% 100 != 0`  ② `||`  ③ `% 400 == 0`",
+   "explanation": "4로 나누어떨어지되 100으로는 안 나누어떨어지거나, 400으로 나누어떨어지면 윤년이에요."
+  }
+ ]
+}

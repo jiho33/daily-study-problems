@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "관계·논리 연산 결과",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 2, b = 8, c = 2;\n    printf(\"%d %d %d\\n\", a > b, a == b, a != b);\n    printf(\"%d %d\\n\", a > b && c, a < b || c);\n    printf(\"%d %d\\n\", !c, !!a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "관계·논리 연산의 결과는 참이면 1, 거짓이면 0이에요. 0이 아닌 값은 모두 참으로 취급해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 0 1\n0 1\n0 1",
+   "answer_lang": "text"
+  },
+  {
+   "title": "1인 비트 개수 세기",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "함수 작성",
+   "question": "양의 정수를 2진수로 나타냈을 때 1인 비트의 개수를 돌려주는 함수 `int count_bits(unsigned int x)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n6\n3\n3\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d\\n\", count_bits(237));\n    printf(\"%d\\n\", count_bits(168));\n    printf(\"%d\\n\", count_bits(161));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_bits(unsigned int x) {\n    int cnt = 0;\n    while (x) {\n        cnt += x & 1;\n        x >>= 1;\n    }\n    return cnt;\n}\n",
+   "explanation": "x & 1로 맨 오른쪽 비트를 확인하고 x >>= 1로 한 칸씩 밀어요. x가 0이 되면 끝나요."
+  },
+  {
+   "title": "단축 평가",
+   "difficulty": "보통",
+   "topic": "논리 연산자, 단축 평가",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 1, b = 2, n = 0;\n    if (a > b && ++n) n += 10;\n    if (a < b || ++n) n += 100;\n    if (a == b && n++) n += 1000;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "&&는 왼쪽이 거짓이면, ||는 왼쪽이 참이면 오른쪽을 아예 계산하지 않아요. 그래서 ++n이 실행되지 않는 경우가 생겨요.",
+   "answer": "`100`"
+  }
+ ]
+}

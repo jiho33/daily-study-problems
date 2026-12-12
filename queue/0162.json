@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "문자 개수 세기",
+   "difficulty": "쉬움",
+   "topic": "문자열과 포인터",
+   "type": "함수 작성",
+   "question": "문자열 s에서 문자 c가 나오는 횟수를 돌려주는 함수 `int count_char(const char *s, char c)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nn: 2\np: 1\ns: 1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    const char *s = \"banana split\";\n    printf(\"n: %d\\n\", count_char(s, 'n'));\n    printf(\"p: %d\\n\", count_char(s, 'p'));\n    printf(\"s: %d\\n\", count_char(s, 's'));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_char(const char *s, char c) {\n    int n = 0;\n    for (; *s; s++)\n        if (*s == c) n++;\n    return n;\n}\n",
+   "explanation": "포인터 s를 '\\0'까지 옮기며 *s가 c와 같을 때 세요."
+  },
+  {
+   "title": "strtok으로 나누기",
+   "difficulty": "보통",
+   "topic": "문자열 분리",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"struct char double long float\";\n    int cnt = 0;\n    char *tok = strtok(s, \" ,\");\n    while (tok != NULL) {\n        printf(\"[%s]\", tok);\n        cnt++;\n        tok = strtok(NULL, \" ,\");\n    }\n    printf(\" %d\\n\", cnt);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strtok은 구분 문자 집합의 어느 글자든 만나면 자르고, 연속된 구분 문자는 하나로 봐요. 두 번째부터는 NULL을 넘겨요.",
+   "answer": "`[struct][char][double][long][float] 5`"
+  },
+  {
+   "title": "strlen과 sizeof",
+   "difficulty": "보통",
+   "topic": "문자열 길이",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (64비트 환경)",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[] = \"C lang\";\n    char b[14] = \"C lang\";\n    char *p = \"C lang\";\n    printf(\"%zu %zu\\n\", strlen(a), sizeof(a));\n    printf(\"%zu %zu\\n\", strlen(b), sizeof(b));\n    printf(\"%zu %zu\\n\", strlen(p), sizeof(p));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strlen은 '\\0' 앞까지의 글자 수, sizeof는 배열 전체 바이트 수예요. 포인터의 sizeof는 주소 크기(64비트에서 8)예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "6 7\n6 14\n6 8",
+   "answer_lang": "text"
+  }
+ ]
+}

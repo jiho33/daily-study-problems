@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "소문자를 대문자로",
+   "difficulty": "쉬움",
+   "topic": "아스키 코드",
+   "type": "함수 작성",
+   "question": "문자 하나를 받아 영문 소문자면 대문자로, 아니면 그대로 돌려주는 함수 `char to_upper(char c)`를 작성하시오. ctype.h의 toupper()는 쓰지 말고 아스키 코드 차이를 이용하세요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nCLAUDE-2026\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    char s[] = \"claude-2026\";\n    for (int i = 0; s[i] != '\\0'; i++)\n        putchar(to_upper(s[i]));\n    putchar('\\n');\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "char to_upper(char c) {\n    if (c >= 'a' && c <= 'z')\n        return c - ('a' - 'A');\n    return c;\n}\n",
+   "explanation": "소문자와 대문자의 아스키 코드는 32('a' - 'A')만큼 차이 나요. 범위를 확인하지 않으면 숫자나 기호도 바뀌어 버려요."
+  },
+  {
+   "title": "매크로 상수와 const 상수",
+   "difficulty": "쉬움",
+   "topic": "상수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define SIZE 7\nint main(void) {\n    const double RATE = 0.1;\n    int total = 0;\n    for (int i = 1; i <= SIZE; i++)\n        total += i * 100;\n    printf(\"%d %.1f\\n\", total, total * RATE);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "SIZE는 전처리 단계에서 7로 바뀌어요. 100+200+…+700 = 2800이고 RATE를 곱해요.",
+   "answer": "`2800 280.0`"
+  },
+  {
+   "title": "문자와 아스키 코드 연산",
+   "difficulty": "쉬움",
+   "topic": "char, 아스키 코드",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    char c = 'T';\n    printf(\"%c %d\\n\", c, c);\n    printf(\"%c %c\\n\", c + 3, c + ('a' - 'A'));\n    printf(\"%d\\n\", 'z' - c);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "char는 정수로 저장돼요. 'T'의 코드는 84고, 'a' - 'A'는 32라서 더하면 소문자가 돼요. %c로 찍으면 문자, %d로 찍으면 코드 값이 나와요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "T 84\nW t\n38",
+   "answer_lang": "text"
+  }
+ ]
+}

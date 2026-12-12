@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "범위 조건 쓰기",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수가 90~100이면 A를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nA 아님\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int score = 85;\n    if (90 <= score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`90 <= score <= 100`은 (90 <= score)의 결과 0이나 1을 100과 비교하므로 항상 참이에요. `score >= 90 && score <= 100`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int score = 85;\n    if (score >= 90 && score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "explanation": "C에는 수학처럼 연결된 비교가 없어요. 두 조건을 &&로 이어야 해요."
+  },
+  {
+   "title": "switch로 사칙연산",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint calc(int a, char op, int b) {\n    switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return a / b;\n    default: return -1;\n    }\n}\nint main(void) {\n    printf(\"%d %d %d\\n\", calc(11, '/', 9), calc(11, '*', 9), calc(11, '-', 9));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "문자 상수도 case에 쓸 수 있어요. 처리하지 않은 연산자('%')는 default로 가서 -1이 돼요.",
+   "answer": "`1 99 2`"
+  },
+  {
+   "title": "switch로 학점 함수",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "함수 작성",
+   "question": "점수(0~100)를 받아 90 이상 'A', 80 이상 'B', 70 이상 'C', 60 이상 'D', 나머지 'F'를 돌려주는 함수 `char grade(int score)`를 switch 문으로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n46:F 2:F 65:D 80:B\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int s[] = {46, 2, 65, 80};\n    for (int i = 0; i < 4; i++)\n        printf(\"%d:%c \", s[i], grade(s[i]));\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "char grade(int score) {\n    switch (score / 10) {\n    case 10:\n    case 9: return 'A';\n    case 8: return 'B';\n    case 7: return 'C';\n    case 6: return 'D';\n    default: return 'F';\n    }\n}\n",
+   "explanation": "score / 10으로 십의 자리를 구하면 case 상수로 나눌 수 있어요. 100점은 10이 되므로 case 10도 필요해요."
+  }
+ ]
+}

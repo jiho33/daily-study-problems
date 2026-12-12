@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "자동 변수와 정적 변수",
+   "difficulty": "쉬움",
+   "topic": "변수의 기억 부류",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nvoid count(void) {\n    int a = 0;\n    static int s = 0;\n    a++;\n    s++;\n    printf(\"a=%d s=%d\\n\", a, s);\n}\nint main(void) {\n    for (int i = 0; i < 4; i++) count();\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "자동 변수 a는 호출마다 새로 만들어져 0에서 시작하고, 정적 변수 s는 값이 계속 유지돼요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "a=1 s=1\na=1 s=2\na=1 s=3\na=1 s=4",
+   "answer_lang": "text"
+  },
+  {
+   "title": "재귀 팩토리얼 완성하기",
+   "difficulty": "쉬움",
+   "topic": "재귀 함수",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n24\n```\n",
+   "code": "#include <stdio.h>\nlong fact(int n) {\n    if (__①__)\n        return 1;\n    return __②__;\n}\nint main(void) {\n    printf(\"%ld\\n\", fact(4));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `n <= 1`  ② `n * fact(n - 1)`",
+   "explanation": "기저 조건에서 1을 돌려주고, 그 밖에는 n × (n-1)!을 재귀로 구해요."
+  },
+  {
+   "title": "재귀로 거듭제곱",
+   "difficulty": "보통",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "b의 e제곱을 재귀로 계산하는 함수 `long power(int b, int e)`를 작성하시오. (e >= 0)\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n5\n1\n16\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%ld\\n\", power(5, 1));\n    printf(\"%ld\\n\", power(3, 0));\n    printf(\"%ld\\n\", power(4, 2));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "long power(int b, int e) {\n    if (e == 0) return 1;\n    return b * power(b, e - 1);\n}\n",
+   "explanation": "b^e = b × b^(e-1)이고, e가 0이면 1이에요."
+  }
+ ]
+}

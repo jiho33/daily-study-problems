@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "전역 변수와 지역 변수",
+   "difficulty": "쉬움",
+   "topic": "전역 변수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint total = 0;\nvoid add(int k) {\n    total += k;\n}\nvoid reset_local(void) {\n    int total = 100;\n    total++;\n}\nint main(void) {\n    for (int i = 1; i <= 3; i++) add(i);\n    reset_local();\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "add는 전역 total을 바꾸지만, reset_local의 total은 이름만 같은 지역 변수라 전역에 영향이 없어요.",
+   "answer": "`6`"
+  },
+  {
+   "title": "재귀로 거듭제곱",
+   "difficulty": "보통",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "b의 e제곱을 재귀로 계산하는 함수 `long power(int b, int e)`를 작성하시오. (e >= 0)\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4\n625\n16\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%ld\\n\", power(4, 1));\n    printf(\"%ld\\n\", power(5, 4));\n    printf(\"%ld\\n\", power(2, 4));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "long power(int b, int e) {\n    if (e == 0) return 1;\n    return b * power(b, e - 1);\n}\n",
+   "explanation": "b^e = b × b^(e-1)이고, e가 0이면 1이에요."
+  },
+  {
+   "title": "이름이 같은 변수의 유효 범위",
+   "difficulty": "보통",
+   "topic": "유효 범위",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint x = 5;\nvoid show(void) { printf(\"show: %d\\n\", x); }\nint main(void) {\n    int x = 16;\n    printf(\"main: %d\\n\", x);\n    {\n        int x = 22;\n        printf(\"block: %d\\n\", x);\n        x++;\n    }\n    printf(\"main: %d\\n\", x);\n    show();\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "안쪽 블록의 변수가 바깥 변수를 가려요. 블록을 벗어나면 다시 바깥 변수가 보여요. show()는 전역 x만 볼 수 있어요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "main: 16\nblock: 22\nmain: 16\nshow: 5",
+   "answer_lang": "text"
+  }
+ ]
+}

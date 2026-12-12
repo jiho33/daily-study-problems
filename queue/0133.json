@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터의 멤버 접근",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수에 10점을 더하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nChoi 88\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p.score += 10;\n}\nint main(void) {\n    struct student s = {\"Choi\", 78};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p는 포인터라 . 연산자를 쓸 수 없어요. `p->score += 10;`(또는 `(*p).score`)으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p->score += 10;\n}\nint main(void) {\n    struct student s = {\"Choi\", 78};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "explanation": "구조체 변수는 ., 구조체 포인터는 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "구조체 일부 초기화",
+   "difficulty": "쉬움",
+   "topic": "구조체 초기화",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct student {\n    int no;\n    char name[10];\n    double score;\n    int grade;\n};\nint main(void) {\n    struct student s = {81, \"Jung\"};\n    printf(\"%d %s %.1f %d\\n\", s.no, s.name, s.score, s.grade);\n    s.score = 87.5;\n    s.grade = s.no % 4 + 1;\n    printf(\"%d %s %.1f %d\\n\", s.no, s.name, s.score, s.grade);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체도 초기값을 일부만 주면 나머지 멤버는 0(문자열은 빈 문자열)이 돼요. 멤버는 . 연산자로 접근해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "81 Jung 0.0 0\n81 Jung 87.5 2",
+   "answer_lang": "text"
+  },
+  {
+   "title": "중첩 구조체와 대입",
+   "difficulty": "보통",
+   "topic": "중첩 구조체",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct date { int y, m, d; };\nstruct person {\n    char name[10];\n    struct date birth;\n};\nint main(void) {\n    struct person p = {\"Park\", {2006, 4, 5}};\n    struct person q = p;\n    q.birth.y += 1;\n    q.name[0] = 'X';\n    printf(\"%s %d-%02d-%02d\\n\", p.name, p.birth.y, p.birth.m, p.birth.d);\n    printf(\"%s %d\\n\", q.name, q.birth.y);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체끼리 대입하면 배열 멤버까지 통째로 복사돼요. 그래서 q를 바꿔도 p는 그대로예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "Park 2006-04-05\nXark 2007",
+   "answer_lang": "text"
+  }
+ ]
+}

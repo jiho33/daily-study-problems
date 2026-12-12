@@ -6,8 +6,8 @@
 - 문서 형식(제목, 배치, 정답 위치)과 커밋 메시지도 날짜마다 랜덤으로 고릅니다.
 
 queue 파일 형식
-  0001.json     {"course": "C언어", "problems": [{"title", "difficulty", "topic",
-                 "question", "code", "lang", "answer", "answer_code", "explanation"}, ...]}
+  0001.json     {"course": "C언어", "problems": [{"title", "difficulty", "topic", "type",
+                 "question", "code", "lang", "answer", "answer_code", "answer_lang", "explanation"}, ...]}
   0001_과목.md  (예전 형식, 그대로 옮김)
 
   python scripts/publish_next.py            # 시각이 됐을 때만 올림
@@ -67,7 +67,7 @@ def code_block(p: dict) -> str:
 def answer_text(p: dict) -> str:
     out = f"**정답:** {p['answer']}"
     if p.get("answer_code"):
-        out += f"\n\n```{p.get('lang', 'c')}\n{p['answer_code'].rstrip()}\n```"
+        out += f"\n\n```{p.get('answer_lang', p.get('lang', 'c'))}\n{p['answer_code'].rstrip()}\n```"
     if p.get("explanation"):
         out += f"\n\n**해설:** {p['explanation']}"
     return out
@@ -82,19 +82,20 @@ def render(course: str, day: dt.date, items: list[dict], r: random.Random) -> st
     style = r.choice(["details", "answers_bottom", "table_details", "numbered_bottom"])
     head = [title, ""]
     if style == "table_details":
-        head += ["| # | 주제 | 난이도 |", "|---|---|---|"]
-        head += [f"| {i} | {p.get('topic', '-')} | {p.get('difficulty', '-')} |" for i, p in enumerate(items, 1)]
+        head += ["| # | 유형 | 주제 | 난이도 |", "|---|---|---|---|"]
+        head += [f"| {i} | {p.get('type', '-')} | {p.get('topic', '-')} | {p.get('difficulty', '-')} |"
+                 for i, p in enumerate(items, 1)]
         head.append("")
     if r.random() < 0.5:
         head += [r.choice(["> 먼저 직접 풀고 정답을 확인하세요.", "> 컴파일러 없이 머리로 먼저 풀어 보기.",
-                           "> AI가 만든 문제라 정답이 틀릴 수 있어요."]), ""]
+                           "> 다 풀었으면 직접 컴파일해서 확인해 보세요."]), ""]
 
     blocks, answers = [], []
     for i, p in enumerate(items, 1):
         name = p.get("title") or p.get("topic") or f"문제 {i}"
         if style in ("details", "table_details"):
             h = r.choice([f"## {i}. {name}", f"### 문제 {i}: {name}", f"## Q{i}. {name}"])
-            meta = f"*난이도: {p.get('difficulty', '-')}*\n\n" if style == "details" else ""
+            meta = f"*{p.get('type', '문제')} · 난이도: {p.get('difficulty', '-')}*\n\n" if style == "details" else ""
             blocks.append(f"{h}\n\n{meta}{p['question']}\n{code_block(p)}\n<details>\n<summary>정답 보기</summary>\n\n"
                           f"{answer_text(p)}\n\n</details>\n")
         else:
@@ -119,9 +120,7 @@ def target_path(course: str, day: dt.date) -> Path:
 
 
 def write_index(remaining: int) -> None:
-    lines = ["# 연습문제 모음", "",
-             "수업자료로 만든 연습문제가 매일 올라와요. AI가 만든 문제라 정답이 틀릴 수 있어요.", "",
-             f"남은 예약 문제: {remaining}일치", ""]
+    lines = [""]
     for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
         files = sorted(d.rglob("*.md"), key=lambda f: f.name, reverse=True)
         if files:

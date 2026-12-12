@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "fprintf와 fscanf",
+   "difficulty": "쉬움",
+   "topic": "텍스트 파일",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int v[] = {42, 38, 10};\n    int n = sizeof(v) / sizeof(v[0]);\n    FILE *fp = fopen(\"data.txt\", \"w\");\n    for (int i = 0; i < n; i++) fprintf(fp, \"%d\\n\", v[i] * 2);\n    fclose(fp);\n    fp = fopen(\"data.txt\", \"r\");\n    int x, sum = 0, cnt = 0;\n    while (fscanf(fp, \"%d\", &x) == 1) {\n        sum += x;\n        cnt++;\n    }\n    fclose(fp);\n    printf(\"%d %d\\n\", cnt, sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fprintf는 파일에 형식대로 쓰고, fscanf는 파일에서 읽어요. 더 읽을 게 없으면 EOF를 돌려줘서 반복이 끝나요.",
+   "answer": "`3 180`"
+  },
+  {
+   "title": "잘못된 파일 모드",
+   "difficulty": "쉬움",
+   "topic": "fopen",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 파일에 29를 쓰고 다시 읽어 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n29\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"r\");\n    fprintf(fp, \"%d\\n\", 29);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "쓰려는 파일을 \"r\"로 열었어요. 파일이 없으면 NULL이 되고, 있어도 쓸 수 없어요. 처음 fopen을 \"w\"로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"w\");\n    fprintf(fp, \"%d\\n\", 29);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "explanation": "fopen이 NULL을 돌려주는지 검사하는 습관을 들이면 이런 실수를 바로 찾을 수 있어요."
+  },
+  {
+   "title": "파일의 줄 수 세기",
+   "difficulty": "보통",
+   "topic": "파일 처리",
+   "type": "함수 작성",
+   "question": "파일 이름을 받아 줄 수('\\n' 개수)를 돌려주고, 파일을 열 수 없으면 -1을 돌려주는 함수 `int count_lines(const char *path)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4\n-1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    FILE *fp = fopen(\"in.txt\", \"w\");\n    fputs(\"beta\\ngamma\\n\\neps\\n\", fp);\n    fclose(fp);\n    printf(\"%d\\n\", count_lines(\"in.txt\"));\n    printf(\"%d\\n\", count_lines(\"no_such_file.txt\"));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_lines(const char *path) {\n    FILE *fp = fopen(path, \"r\");\n    if (fp == NULL) return -1;\n    int c, n = 0;\n    while ((c = fgetc(fp)) != EOF)\n        if (c == '\\n') n++;\n    fclose(fp);\n    return n;\n}\n",
+   "explanation": "fopen이 NULL이면 바로 -1을 돌려줘요. 다 읽으면 fclose를 잊지 마세요."
+  }
+ ]
+}

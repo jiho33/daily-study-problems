@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "수학 함수",
+   "difficulty": "쉬움",
+   "topic": "math.h",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <math.h>\nint main(void) {\n    printf(\"%.3f\\n\", sqrt(7));\n    printf(\"%.0f %.0f\\n\", pow(7, 3), pow(2, 7));\n    printf(\"%.1f %.1f %.1f\\n\", ceil(2.5), floor(2.5), fabs(2.5));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "ceil은 올림, floor는 내림이에요. 음수일 때 방향을 조심하세요(ceil(-2.5)는 -2.0).",
+   "answer": "아래와 같아요.",
+   "answer_code": "2.646\n343 128\n3.0 2.0 2.5",
+   "answer_lang": "text"
+  },
+  {
+   "title": "재귀로 거듭제곱",
+   "difficulty": "보통",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "b의 e제곱을 재귀로 계산하는 함수 `long power(int b, int e)`를 작성하시오. (e >= 0)\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n15625\n9\n256\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%ld\\n\", power(5, 6));\n    printf(\"%ld\\n\", power(3, 2));\n    printf(\"%ld\\n\", power(4, 4));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "long power(int b, int e) {\n    if (e == 0) return 1;\n    return b * power(b, e - 1);\n}\n",
+   "explanation": "b^e = b × b^(e-1)이고, e가 0이면 1이에요."
+  },
+  {
+   "title": "scanf의 반환값",
+   "difficulty": "보통",
+   "topic": "표준 입출력",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.\n\n키보드 입력:\n```text\n17 26 12 7 x 8\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n, sum = 0, cnt = 0;\n    while (scanf(\"%d\", &n) == 1) {\n        sum += n;\n        cnt++;\n    }\n    printf(\"%d %d\\n\", cnt, sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "scanf는 읽어서 저장한 항목 수를 돌려줘요. 숫자가 아닌 x를 만나면 0을 돌려줘서 반복이 끝나요.",
+   "answer": "`4 62`"
+  }
+ ]
+}

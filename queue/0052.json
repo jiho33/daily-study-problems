@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "짝수 판별 함수",
+   "difficulty": "쉬움",
+   "topic": "함수 정의",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n짝수 1개\n```\n",
+   "code": "#include <stdio.h>\n__①__ {\n    return __②__;\n}\nint main(void) {\n    int a[] = {15, 32, 31, 29, 1}, cnt = 0;\n    for (int i = 0; i < 5; i++)\n        if (__③__) cnt++;\n    printf(\"짝수 %d개\\n\", cnt);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `int is_even(int n)`  ② `n % 2 == 0`  ③ `is_even(a[i])`",
+   "explanation": "반환형, 함수 이름, 매개변수가 함수 머리예요. 비교 결과(1 또는 0)를 그대로 돌려줘요."
+  },
+  {
+   "title": "값에 의한 호출",
+   "difficulty": "쉬움",
+   "topic": "함수 매개변수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nvoid swap(int x, int y) {\n    int t = x; x = y; y = t;\n    printf(\"swap 안: %d %d\\n\", x, y);\n}\nint main(void) {\n    int a = 32, b = 82;\n    swap(a, b);\n    printf(\"main: %d %d\\n\", a, b);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "인자는 값이 복사되어 전달돼요. 함수 안에서 x, y를 바꿔도 main의 a, b는 그대로예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "swap 안: 82 32\nmain: 32 82",
+   "answer_lang": "text"
+  },
+  {
+   "title": "각 자릿수의 합",
+   "difficulty": "쉬움",
+   "topic": "함수 정의",
+   "type": "함수 작성",
+   "question": "양의 정수 n의 각 자릿수를 더한 값을 돌려주는 함수 `int digit_sum(int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n34\n22\n28\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d\\n\", digit_sum(69694));\n    printf(\"%d\\n\", digit_sum(72085));\n    printf(\"%d\\n\", digit_sum(30898));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int digit_sum(int n) {\n    int s = 0;\n    while (n > 0) {\n        s += n % 10;\n        n /= 10;\n    }\n    return s;\n}\n",
+   "explanation": "n % 10으로 일의 자리를 꺼내고 n /= 10으로 지우는 것을 n이 0이 될 때까지 반복해요."
+  }
+ ]
+}

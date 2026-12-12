@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "재귀로 팩토리얼",
+   "difficulty": "쉬움",
+   "topic": "재귀 함수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\nint main(void) {\n    printf(\"%d %d\\n\", fact(5), fact(0));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fact(n)은 n * fact(n-1)로 내려가다가 n <= 1에서 1을 돌려주며 거꾸로 곱해 올라와요.",
+   "answer": "`120 1`"
+  },
+  {
+   "title": "재귀 팩토리얼 완성하기",
+   "difficulty": "쉬움",
+   "topic": "재귀 함수",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n5040\n```\n",
+   "code": "#include <stdio.h>\nlong fact(int n) {\n    if (__①__)\n        return 1;\n    return __②__;\n}\nint main(void) {\n    printf(\"%ld\\n\", fact(7));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `n <= 1`  ② `n * fact(n - 1)`",
+   "explanation": "기저 조건에서 1을 돌려주고, 그 밖에는 n × (n-1)!을 재귀로 구해요."
+  },
+  {
+   "title": "재귀로 2진수 출력",
+   "difficulty": "어려움",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "양의 정수 n을 2진수로 출력하는 함수 `void print_bin(int n)`을 재귀로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n1110110\n1111\n1000101\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    print_bin(118); printf(\"\\n\");\n    print_bin(15); printf(\"\\n\");\n    print_bin(69); printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "void print_bin(int n) {\n    if (n >= 2) print_bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n",
+   "explanation": "나머지를 출력하기 전에 몫을 먼저 재귀로 출력하면 윗자리부터 순서대로 찍혀요."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "문자 개수 세기",
+   "difficulty": "쉬움",
+   "topic": "문자열과 포인터",
+   "type": "함수 작성",
+   "question": "문자열 s에서 문자 c가 나오는 횟수를 돌려주는 함수 `int count_char(const char *s, char c)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\ni: 4\np: 2\ns: 4\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    const char *s = \"mississippi\";\n    printf(\"i: %d\\n\", count_char(s, 'i'));\n    printf(\"p: %d\\n\", count_char(s, 'p'));\n    printf(\"s: %d\\n\", count_char(s, 's'));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_char(const char *s, char c) {\n    int n = 0;\n    for (; *s; s++)\n        if (*s == c) n++;\n    return n;\n}\n",
+   "explanation": "포인터 s를 '\\0'까지 옮기며 *s가 c와 같을 때 세요."
+  },
+  {
+   "title": "toupper와 tolower",
+   "difficulty": "쉬움",
+   "topic": "문자 처리",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    char s[] = \"abc123xyz\";\n    for (int i = 0; s[i]; i++) {\n        if (i % 2 == 0) s[i] = toupper(s[i]);\n        else s[i] = tolower(s[i]);\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "짝수 번째(0, 2, 4…)는 대문자, 홀수 번째는 소문자로 바꿔요. 공백과 숫자는 바뀌지 않아요.",
+   "answer": "`AbC123XyZ`"
+  },
+  {
+   "title": "strcmp의 결과",
+   "difficulty": "보통",
+   "topic": "문자열 비교",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (sign은 양수면 1, 0이면 0, 음수면 -1)",
+   "code": "#include <stdio.h>\n#include <string.h>\nint sign(int x) { return (x > 0) - (x < 0); }\nint main(void) {\n    printf(\"%d \", sign(strcmp(\"Zoo\", \"apple\")));\n    printf(\"%d \", sign(strcmp(\"abc\", \"abcd\")));\n    printf(\"%d \", sign(strcmp(\"abc\", \"abc\")));\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strcmp는 처음 다른 글자의 아스키 코드로 비교해요. 대문자는 소문자보다 코드가 작고, 앞부분이 같으면 짧은 쪽이 작아요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "-1 -1 0 ",
+   "answer_lang": "text"
+  }
+ ]
+}

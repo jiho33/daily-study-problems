@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "가장 긴 문자열 찾기",
+   "difficulty": "보통",
+   "topic": "포인터 배열",
+   "type": "함수 작성",
+   "question": "문자열 포인터 배열에서 가장 긴 문자열의 첨자를 돌려주는 함수 `int longest(char *names[], int n)`을 작성하시오. 길이가 같으면 앞의 것을 고르시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n0 yoon\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    char *names[] = {\"yoon\", \"kim\", \"lim\", \"park\", \"jang\"};\n    int i = longest(names, 5);\n    printf(\"%d %s\\n\", i, names[i]);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int longest(char *names[], int n) {\n    int best = 0;\n    for (int i = 1; i < n; i++)\n        if (strlen(names[i]) > strlen(names[best])) best = i;\n    return best;\n}\n",
+   "explanation": "names[i]는 i번째 문자열의 시작 주소라 strlen에 바로 넘길 수 있어요. >를 써야 같은 길이일 때 앞의 것이 남아요."
+  },
+  {
+   "title": "조건부 컴파일",
+   "difficulty": "보통",
+   "topic": "#if, #undef",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define LEVEL 2\n#define NAME \"test\"\nint main(void) {\n#if LEVEL >= 2\n    printf(\"자세히\\n\");\n#elif LEVEL == 1\n    printf(\"보통\\n\");\n#else\n    printf(\"간단히\\n\");\n#endif\n#undef NAME\n#ifdef NAME\n    printf(\"NAME 있음\\n\");\n#else\n    printf(\"NAME 없음\\n\");\n#endif\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "#if/#elif는 컴파일 전에 조건을 따져 코드 일부만 남겨요. #undef로 지운 매크로는 #ifdef에서 정의되지 않은 것으로 봐요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "자세히\nNAME 없음",
+   "answer_lang": "text"
+  },
+  {
+   "title": "괄호 없는 매크로",
+   "difficulty": "보통",
+   "topic": "매크로 함수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 (x+1)의 제곱과 100 ÷ x²을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n16\n11\n```\n",
+   "code": "#include <stdio.h>\n#define SQUARE(n) n * n\nint main(void) {\n    int x = 3;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`#define SQUARE(n) ((n) * (n))`처럼 인자와 전체를 괄호로 감싸요.",
+   "answer_code": "#include <stdio.h>\n#define SQUARE(n) ((n) * (n))\nint main(void) {\n    int x = 3;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "explanation": "SQUARE(x + 1)은 x + 1 * x + 1로, 100 / SQUARE(x)는 100 / x * x로 바뀌어 연산 순서가 달라져요."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "지역 변수의 주소 돌려주기",
+   "difficulty": "보통",
+   "topic": "포인터 반환",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 68을 담은 변수의 주소를 받아 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n68\n```\n",
+   "code": "#include <stdio.h>\nint *make(int v) {\n    int x = v;\n    return &x;\n}\nint main(void) {\n    int *p = make(68);\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "함수가 끝나면 지역 변수 x는 사라져서 그 주소는 쓸 수 없어요. x를 static으로 만들거나 malloc으로 할당해요.",
+   "answer_code": "#include <stdio.h>\nint *make(int v) {\n    static int x;\n    x = v;\n    return &x;\n}\nint main(void) {\n    int *p = make(68);\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n",
+   "explanation": "자동 변수의 주소는 함수 밖으로 내보내면 안 돼요. 정적 변수나 동적 메모리는 함수가 끝나도 남아요."
+  },
+  {
+   "title": "qsort와 비교 함수",
+   "difficulty": "보통",
+   "topic": "함수 포인터 활용",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void *a, const void *b) {\n    return *(const int *)b - *(const int *)a;\n}\nint main(void) {\n    int a[] = {87, 22, 83, 82, 13, 96, 20};\n    qsort(a, 7, sizeof(int), cmp);\n    for (int i = 0; i < 7; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "qsort는 비교 함수가 음수를 돌려주면 a를 앞에 둬요. a - b면 오름차순, b - a면 내림차순이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "96 87 83 82 22 20 13 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "포인터를 돌려주는 함수",
+   "difficulty": "어려움",
+   "topic": "포인터 반환",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint *bigger(int *x, int *y) {\n    return (*x >= *y) ? x : y;\n}\nint main(void) {\n    int a = 29, b = 10;\n    int *p = bigger(&a, &b);\n    *p = 0;\n    printf(\"%d %d\\n\", a, b);\n    *bigger(&a, &b) += 100;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "함수가 변수의 주소를 돌려주면 그 주소로 원래 변수를 바꿀 수 있어요. 두 번째 호출 때는 첫 번째 결과가 반영된 값으로 비교해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 10\n0 110",
+   "answer_lang": "text"
+  }
+ ]
+}

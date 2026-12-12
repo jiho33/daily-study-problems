@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "반환값을 버린 호출",
+   "difficulty": "쉬움",
+   "topic": "반환값",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 9와 12의 합을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n21\n```\n",
+   "code": "#include <stdio.h>\nint add(int x, int y) {\n    return x + y;\n}\nint main(void) {\n    int sum = 0;\n    add(9, 12);\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "반환값을 받지 않아서 sum이 0 그대로예요. `sum = add(9, 12);`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint add(int x, int y) {\n    return x + y;\n}\nint main(void) {\n    int sum = 0;\n    sum = add(9, 12);\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "explanation": "return은 값을 돌려줄 뿐이고, 받는 쪽에서 변수에 대입해야 남아요."
+  },
+  {
+   "title": "함수 원형 선언",
+   "difficulty": "쉬움",
+   "topic": "함수 원형",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint twice(int x);\nint triple(int x);\nint main(void) {\n    printf(\"%d %d\\n\", twice(6), triple(twice(6)));\n    return 0;\n}\nint twice(int x) { return x * 2; }\nint triple(int x) { return twice(x) + x; }\n",
+   "lang": "c",
+   "explanation": "main 뒤에 정의된 함수도 앞에 원형을 선언해 두면 호출할 수 있어요.",
+   "answer": "`12 36`"
+  },
+  {
+   "title": "각 자릿수의 합",
+   "difficulty": "쉬움",
+   "topic": "함수 정의",
+   "type": "함수 작성",
+   "question": "양의 정수 n의 각 자릿수를 더한 값을 돌려주는 함수 `int digit_sum(int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n36\n12\n21\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d\\n\", digit_sum(99774));\n    printf(\"%d\\n\", digit_sum(43401));\n    printf(\"%d\\n\", digit_sum(34293));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int digit_sum(int n) {\n    int s = 0;\n    while (n > 0) {\n        s += n % 10;\n        n /= 10;\n    }\n    return s;\n}\n",
+   "explanation": "n % 10으로 일의 자리를 꺼내고 n /= 10으로 지우는 것을 n이 0이 될 때까지 반복해요."
+  }
+ ]
+}

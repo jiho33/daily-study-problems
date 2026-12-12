@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "포인터 두 개로 문자열 뒤집기",
+   "difficulty": "보통",
+   "topic": "포인터와 문자열",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"compile\";\n    char *front = s, *back = s + strlen(s) - 1;\n    while (front < back) {\n        char t = *front;\n        *front++ = *back;\n        *back-- = t;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "앞뒤 포인터의 문자를 바꾸고 서로 가운데로 다가가요. 두 포인터가 만나면 끝나요.",
+   "answer": "`elipmoc`"
+  },
+  {
+   "title": "배열 포인터",
+   "difficulty": "어려움",
+   "topic": "배열 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int m[3][3] = {{5, 1, 8}, {2, 2, 5}, {1, 8, 5}};\n    int (*p)[3] = m;\n    printf(\"%d %d %d\\n\", p[1][2], *(*(p + 2) + 0), **p);\n    p++;\n    printf(\"%d %d\\n\", (*p)[0], *(p[1] + 1));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "int (*p)[3]은 int 3개짜리 배열을 가리켜서 p++ 하면 한 행만큼 이동해요. p[i][j]는 *(*(p + i) + j)예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "5 1 5\n2 8",
+   "answer_lang": "text"
+  },
+  {
+   "title": "매크로 인자의 부작용",
+   "difficulty": "어려움",
+   "topic": "매크로 함수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define MAX(x, y) ((x) > (y) ? (x) : (y))\nint main(void) {\n    int a = 3, b = 1;\n    int m = MAX(a++, b);\n    printf(\"%d %d %d\\n\", m, a, b);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "매크로는 글자 그대로 바뀌어서 a++가 두 번 나올 수 있어요. a > b면 비교 때 한 번, 결과 때 또 한 번 증가해요.",
+   "answer": "`4 5 1`"
+  }
+ ]
+}

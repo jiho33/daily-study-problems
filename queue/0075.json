@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "파일의 줄 수 세기",
+   "difficulty": "보통",
+   "topic": "파일 처리",
+   "type": "함수 작성",
+   "question": "파일 이름을 받아 줄 수('\\n' 개수)를 돌려주고, 파일을 열 수 없으면 -1을 돌려주는 함수 `int count_lines(const char *path)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n6\n-1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    FILE *fp = fopen(\"in.txt\", \"w\");\n    fputs(\"eps\\ngamma\\nalpha\\ndelta\\nbeta\\nzeta\\n\", fp);\n    fclose(fp);\n    printf(\"%d\\n\", count_lines(\"in.txt\"));\n    printf(\"%d\\n\", count_lines(\"no_such_file.txt\"));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_lines(const char *path) {\n    FILE *fp = fopen(path, \"r\");\n    if (fp == NULL) return -1;\n    int c, n = 0;\n    while ((c = fgetc(fp)) != EOF)\n        if (c == '\\n') n++;\n    fclose(fp);\n    return n;\n}\n",
+   "explanation": "fopen이 NULL이면 바로 -1을 돌려줘요. 다 읽으면 fclose를 잊지 마세요."
+  },
+  {
+   "title": "fgets로 줄 수 세기",
+   "difficulty": "보통",
+   "topic": "fgets, fputs",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    FILE *fp = fopen(\"src.txt\", \"w\");\n    fputs(\"\\nint main\\nfor (;;)\\nprintf(hello);\\n\", fp);\n    fclose(fp);\n    char buf[100];\n    int lines = 0, chars = 0;\n    fp = fopen(\"src.txt\", \"r\");\n    while (fgets(buf, sizeof(buf), fp) != NULL) {\n        lines++;\n        chars += strlen(buf);\n    }\n    fclose(fp);\n    printf(\"%d %d\\n\", lines, chars);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fgets는 한 줄을 '\\n'까지 포함해서 읽어요. 그래서 글자 수에는 줄바꿈 문자도 들어가요.",
+   "answer": "`4 34`"
+  },
+  {
+   "title": "구조체를 이진 파일에 저장",
+   "difficulty": "어려움",
+   "topic": "fwrite, fread",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (일반적인 64비트 PC)",
+   "code": "#include <stdio.h>\ntypedef struct { char name[10]; int score; } Rec;\nint main(void) {\n    Rec r[3] = {{\"Yoon\", 78}, {\"Choi\", 63}, {\"Kim\", 79}}, x;\n    FILE *fp = fopen(\"rec.bin\", \"wb\");\n    fwrite(r, sizeof(Rec), 3, fp);\n    fclose(fp);\n    fp = fopen(\"rec.bin\", \"rb\");\n    fseek(fp, sizeof(Rec) * 0, SEEK_SET);\n    fread(&x, sizeof(Rec), 1, fp);\n    fclose(fp);\n    printf(\"%s %d %zu\\n\", x.name, x.score, sizeof(Rec));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체 크기만큼 건너뛰면 원하는 레코드를 바로 읽을 수 있어요(임의 접근). Rec는 10바이트 + 패딩 2 + int 4 = 16바이트예요.",
+   "answer": "`Yoon 78 16`"
+  }
+ ]
+}

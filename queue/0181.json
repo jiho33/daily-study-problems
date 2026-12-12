@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "평균이 정수로 잘림",
+   "difficulty": "쉬움",
+   "topic": "형변환",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 세 점수의 평균을 소수 둘째 자리까지 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n평균: 87.33\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 75, b = 91, c = 96;\n    double avg = (a + b + c) / 3;\n    printf(\"평균: %.2f\\n\", avg);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`(a + b + c) / 3`이 정수 나눗셈이라 소수점이 먼저 잘려요. `3.0`으로 나누거나 `(double)(a + b + c) / 3`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int a = 75, b = 91, c = 96;\n    double avg = (a + b + c) / 3.0;\n    printf(\"평균: %.2f\\n\", avg);\n    return 0;\n}\n",
+   "explanation": "대입하는 변수가 double이어도 오른쪽 식은 int끼리 계산이 먼저 끝나요."
+  },
+  {
+   "title": "정수 나눗셈과 형변환",
+   "difficulty": "쉬움",
+   "topic": "자료형, 형변환",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 29, b = 7;\n    printf(\"%d %d\\n\", a / b, a % b);\n    printf(\"%.2f\\n\", (double)a / b);\n    printf(\"%.2f\\n\", (double)(a / b));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "int끼리 나누면 소수점 아래가 버려져요(29 / 7 = 4). (double)a / b는 a를 먼저 실수로 바꿔서 실수 나눗셈을 하고, (double)(a / b)는 정수 나눗셈 결과 4를 실수로 바꾼 것이라 소수점 아래가 0이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "4 1\n4.14\n4.00",
+   "answer_lang": "text"
+  },
+  {
+   "title": "8진수와 16진수 정수 상수",
+   "difficulty": "보통",
+   "topic": "정수 리터럴",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int x = 051;\n    int y = 0x34;\n    int z = 10;\n    printf(\"%d %d %d\\n\", x, y, z);\n    printf(\"%d\\n\", x + y);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "0으로 시작하면 8진수, 0x로 시작하면 16진수예요. 051는 41, 0x34는 52예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "41 52 10\n93",
+   "answer_lang": "text"
+  }
+ ]
+}

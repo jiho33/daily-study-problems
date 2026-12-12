@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터 매개변수",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\nChoi 68\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid curve(__①__, int k) {\n    __②__ += k;\n}\nint main(void) {\n    struct student s = {\"Choi\", 63};\n    curve(__③__, 5);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `struct student *p`  ② `p->score`  ③ `&s`",
+   "explanation": "원본을 바꾸려면 구조체 주소를 넘기고 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "최고점 학생 찾기",
+   "difficulty": "보통",
+   "topic": "구조체 배열과 포인터",
+   "type": "함수 작성",
+   "question": "구조체 배열에서 점수가 가장 높은 학생의 주소를 돌려주는 함수 `struct student *top(struct student s[], int n)`을 작성하시오. 구조체는 `struct student { char name[10]; int score; };`예요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nJung 92\nKang 89\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct student { char name[10]; int score; };\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    struct student s[5] = {{\"Lee\", 72}, {\"Kang\", 89}, {\"Cho\", 47}, {\"Jung\", 92}, {\"Park\", 43}};\n    struct student *p = top(s, 5);\n    printf(\"%s %d\\n\", p->name, p->score);\n    p->score = 0;\n    p = top(s, 5);\n    printf(\"%s %d\\n\", p->name, p->score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "struct student *top(struct student s[], int n) {\n    struct student *best = &s[0];\n    for (int i = 1; i < n; i++)\n        if (s[i].score > best->score) best = &s[i];\n    return best;\n}\n",
+   "explanation": "가장 높은 원소의 주소를 저장해 두고 돌려줘요. 주소를 돌려주므로 main에서 그 학생의 점수를 바꿀 수 있어요."
+  },
+  {
+   "title": "중첩 구조체와 대입",
+   "difficulty": "보통",
+   "topic": "중첩 구조체",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct date { int y, m, d; };\nstruct person {\n    char name[10];\n    struct date birth;\n};\nint main(void) {\n    struct person p = {\"Kim\", {2005, 3, 24}};\n    struct person q = p;\n    q.birth.y += 1;\n    q.name[0] = 'X';\n    printf(\"%s %d-%02d-%02d\\n\", p.name, p.birth.y, p.birth.m, p.birth.d);\n    printf(\"%s %d\\n\", q.name, q.birth.y);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체끼리 대입하면 배열 멤버까지 통째로 복사돼요. 그래서 q를 바꿔도 p는 그대로예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "Kim 2005-03-24\nXim 2006",
+   "answer_lang": "text"
+  }
+ ]
+}

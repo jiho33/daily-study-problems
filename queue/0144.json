@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "가리키는 곳이 없는 포인터",
+   "difficulty": "쉬움",
+   "topic": "포인터 초기화",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 포인터를 통해 n에 23을 넣으려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n23\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int *p = NULL;\n    int n;\n    *p = 23;\n    n = *p;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p가 아무 변수도 가리키지 않아(NULL) *p에 값을 넣으면 실행 오류가 나요. 먼저 `int *p = &n;`처럼 주소를 넣어요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int n;\n    int *p = &n;\n    *p = 23;\n    n = *p;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "explanation": "포인터는 간접 참조하기 전에 반드시 유효한 주소를 담고 있어야 해요."
+  },
+  {
+   "title": "이중 포인터",
+   "difficulty": "보통",
+   "topic": "이중 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 19, b = 32;\n    int *p = &a;\n    int **pp = &p;\n    **pp += 5;\n    *pp = &b;\n    **pp *= 2;\n    printf(\"%d %d %d\\n\", a, b, *p);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "*pp는 p 자체, **pp는 p가 가리키는 값이에요. *pp = &b로 p가 b를 가리키게 바뀌어요.",
+   "answer": "`24 64 64`"
+  },
+  {
+   "title": "char 포인터로 int 들여다보기",
+   "difficulty": "어려움",
+   "topic": "포인터 자료형",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (리틀 엔디언 PC 기준)",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 0x44434241;\n    unsigned char *c = (unsigned char *)&n;\n    for (int i = 0; i < 4; i++) printf(\"%02x \", c[i]);\n    printf(\"\\n%c\\n\", c[0]);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "char 포인터는 1바이트씩 읽어요. 실습 환경(x86)은 리틀 엔디언이라 낮은 바이트가 앞 주소에 있어서 거꾸로 보여요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "41 42 43 44 \nA",
+   "answer_lang": "text"
+  }
+ ]
+}

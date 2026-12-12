@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "반복 횟수가 하나 모자람",
+   "difficulty": "쉬움",
+   "topic": "for 문",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 1부터 14까지의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n1부터 14까지의 합: 105\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 14, sum = 0;\n    for (int i = 1; i < n; i++)\n        sum += i;\n    printf(\"1부터 %d까지의 합: %d\\n\", n, sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`i < n`이면 n은 더하지 않아요. `i <= n`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int n = 14, sum = 0;\n    for (int i = 1; i <= n; i++)\n        sum += i;\n    printf(\"1부터 %d까지의 합: %d\\n\", n, sum);\n    return 0;\n}\n",
+   "explanation": "반복 조건의 경계값(시작과 끝)을 직접 대입해서 확인하는 습관이 좋아요."
+  },
+  {
+   "title": "최대공약수와 최소공배수",
+   "difficulty": "보통",
+   "topic": "while 문",
+   "type": "함수 작성",
+   "question": "유클리드 호제법으로 최대공약수를 돌려주는 함수 `int gcd(int a, int b)`를 작성하시오. (main은 최대공약수와 최소공배수를 출력해요)\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n6 3276\n28 140\n12 3900\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d %d\\n\", gcd(126, 156), 126 / gcd(126, 156) * 156);\n    printf(\"%d %d\\n\", gcd(28, 140), 28 / gcd(28, 140) * 140);\n    printf(\"%d %d\\n\", gcd(300, 156), 300 / gcd(300, 156) * 156);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n",
+   "explanation": "a를 b로 나눈 나머지 r에 대해 gcd(a, b) = gcd(b, r)이에요. 나머지가 0이 되면 그때의 a가 답이에요. 최소공배수는 a / gcd * b예요."
+  },
+  {
+   "title": "중첩 반복으로 별 찍기",
+   "difficulty": "보통",
+   "topic": "중첩 for 문",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define N 4\nint main(void) {\n    for (int i = 1; i <= N; i++) {\n        for (int j = 1; j <= N - i; j++) printf(\" \");\n        for (int j = 1; j <= 2 * i - 1; j++) printf(\"*\");\n        printf(\"\\n\");\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "바깥 반복은 줄, 안쪽 반복은 그 줄에 찍을 문자 개수를 정해요. 안쪽 반복의 범위가 i에 따라 달라지는 것을 확인하세요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "   *\n  ***\n *****\n*******",
+   "answer_lang": "text"
+  }
+ ]
+}

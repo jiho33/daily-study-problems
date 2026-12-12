@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "괄호 없는 매크로",
+   "difficulty": "보통",
+   "topic": "매크로 함수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 (x+1)의 제곱과 100 ÷ x²을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n49\n2\n```\n",
+   "code": "#include <stdio.h>\n#define SQUARE(n) n * n\nint main(void) {\n    int x = 6;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`#define SQUARE(n) ((n) * (n))`처럼 인자와 전체를 괄호로 감싸요.",
+   "answer_code": "#include <stdio.h>\n#define SQUARE(n) ((n) * (n))\nint main(void) {\n    int x = 6;\n    printf(\"%d\\n\", SQUARE(x + 1));\n    printf(\"%d\\n\", 100 / SQUARE(x));\n    return 0;\n}\n",
+   "explanation": "SQUARE(x + 1)은 x + 1 * x + 1로, 100 / SQUARE(x)는 100 / x * x로 바뀌어 연산 순서가 달라져요."
+  },
+  {
+   "title": "문자열 포인터 배열",
+   "difficulty": "보통",
+   "topic": "포인터 배열",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\nchoi(c) kang(k) jung(j) park(p)\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    __①__ = {\"park\", \"jung\", \"kang\", \"choi\"};\n    for (int i = 3; i >= 0; i--)\n        printf(\"%s(%c) \", names[i], __②__);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `const char *names[4]`  ② `*names[i]`",
+   "explanation": "포인터 배열의 각 원소는 문자열의 시작 주소예요. *names[i]는 그 문자열의 첫 글자예요."
+  },
+  {
+   "title": "배열 포인터",
+   "difficulty": "어려움",
+   "topic": "배열 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int m[3][3] = {{8, 3, 1}, {2, 7, 5}, {2, 6, 1}};\n    int (*p)[3] = m;\n    printf(\"%d %d %d\\n\", p[1][2], *(*(p + 2) + 0), **p);\n    p++;\n    printf(\"%d %d\\n\", (*p)[0], *(p[1] + 1));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "int (*p)[3]은 int 3개짜리 배열을 가리켜서 p++ 하면 한 행만큼 이동해요. p[i][j]는 *(*(p + i) + j)예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "5 2 8\n2 6",
+   "answer_lang": "text"
+  }
+ ]
+}

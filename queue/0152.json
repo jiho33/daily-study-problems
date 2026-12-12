@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "비트 연산으로 짝수 판별",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n7 홀수\n26 짝수\n13 홀수\n11 홀수\n16 짝수\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int v[] = {7, 26, 13, 11, 16};\n    for (int i = 0; i < 5; i++) {\n        if ((v[i] __①__) __②__)\n            printf(\"%d 짝수\\n\", v[i]);\n        else\n            printf(\"%d 홀수\\n\", v[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `& 1`  ② `== 0`",
+   "explanation": "홀수는 2진수 맨 오른쪽 비트가 1이에요. x & 1이 0이면 짝수예요."
+  },
+  {
+   "title": "조건 연산자와 콤마 연산자",
+   "difficulty": "보통",
+   "topic": "조건 연산자, 콤마 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 19, b = 12, c = 20;\n    int m = a > b ? (a > c ? a : c) : (b > c ? b : c);\n    int x = (a, b, c);\n    printf(\"%d %d\\n\", m, x);\n    printf(\"%s\\n\", m % 2 == 0 ? \"짝수\" : \"홀수\");\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "중첩된 조건 연산자로 세 수 중 최댓값을 골라요. 콤마 연산자는 마지막 식의 값이 결과예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "20 20\n짝수",
+   "answer_lang": "text"
+  },
+  {
+   "title": "연산자 우선순위와 결합성",
+   "difficulty": "보통",
+   "topic": "우선순위, 결합성",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int r1 = 3 + 5 * 7 % 3;\n    int r2 = (3 + 5) * 7 % 3;\n    int r3 = 26 - 3 - 5;\n    int r4 = 26 / 3 * 3;\n    printf(\"%d %d %d %d\\n\", r1, r2, r3, r4);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "*, /, %가 +, -보다 먼저예요. 우선순위가 같으면 왼쪽부터 계산해요.",
+   "answer": "`5 2 18 24`"
+  }
+ ]
+}

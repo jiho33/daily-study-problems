@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "평균이 정수로 잘림",
+   "difficulty": "쉬움",
+   "topic": "형변환",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 세 점수의 평균을 소수 둘째 자리까지 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n평균: 69.33\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 80, b = 61, c = 67;\n    double avg = (a + b + c) / 3;\n    printf(\"평균: %.2f\\n\", avg);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`(a + b + c) / 3`이 정수 나눗셈이라 소수점이 먼저 잘려요. `3.0`으로 나누거나 `(double)(a + b + c) / 3`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int a = 80, b = 61, c = 67;\n    double avg = (a + b + c) / 3.0;\n    printf(\"평균: %.2f\\n\", avg);\n    return 0;\n}\n",
+   "explanation": "대입하는 변수가 double이어도 오른쪽 식은 int끼리 계산이 먼저 끝나요."
+  },
+  {
+   "title": "sizeof로 크기 구하기",
+   "difficulty": "쉬움",
+   "topic": "sizeof",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (64비트 gcc 기준)",
+   "code": "#include <stdio.h>\nint main(void) {\n    char c; short s; int i; double d;\n    int arr[10];\n    printf(\"%zu %zu %zu %zu\\n\", sizeof(c), sizeof(s), sizeof(i), sizeof(d));\n    printf(\"%zu\\n\", sizeof(arr));\n    printf(\"%zu\\n\", sizeof(arr) / sizeof(arr[0]));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "보통의 64비트 환경에서 char 1, short 2, int 4, double 8바이트예요. 배열 전체 크기를 원소 크기로 나누면 원소 개수가 나와요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "1 2 4 8\n40\n10",
+   "answer_lang": "text"
+  },
+  {
+   "title": "오버플로",
+   "difficulty": "보통",
+   "topic": "자료형 범위, 오버플로",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (gcc 기준)",
+   "code": "#include <stdio.h>\nint main(void) {\n    unsigned char u = 246;\n    u = u + 17;\n    printf(\"%d\\n\", u);\n    signed char sc = 127;\n    sc = sc + 1;\n    printf(\"%d\\n\", sc);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "unsigned char는 0~255만 저장하므로 246+17=263에서 256을 뺀 7이 남아요. signed char는 -128~127이라 127에 1을 더하면 -128이 돼요(대부분의 컴파일러 기준).",
+   "answer": "아래와 같아요.",
+   "answer_code": "7\n-128",
+   "answer_lang": "text"
+  }
+ ]
+}

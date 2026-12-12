@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "정수 뒤집기",
+   "difficulty": "보통",
+   "topic": "while 문",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n54363\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 36345, rev = 0;\n    while (n != 0) {\n        rev = __①__;\n        n = __②__;\n    }\n    printf(\"%d\\n\", rev);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `rev * 10 + n % 10`  ② `n / 10`",
+   "explanation": "일의 자리를 꺼내 rev 뒤에 붙이고(rev*10+d), n에서는 일의 자리를 지워요."
+  },
+  {
+   "title": "자릿수 분해",
+   "difficulty": "보통",
+   "topic": "while 문",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 5976, sum = 0, rev = 0, cnt = 0;\n    while (n > 0) {\n        int d = n % 10;\n        sum += d;\n        rev = rev * 10 + d;\n        cnt++;\n        n /= 10;\n    }\n    printf(\"%d %d %d\\n\", sum, rev, cnt);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "n % 10은 일의 자리, n /= 10은 일의 자리를 없애요. 뒤집은 수는 rev에 10을 곱하며 쌓아요.",
+   "answer": "`27 6795 4`"
+  },
+  {
+   "title": "최대공약수와 최소공배수",
+   "difficulty": "보통",
+   "topic": "while 문",
+   "type": "함수 작성",
+   "question": "유클리드 호제법으로 최대공약수를 돌려주는 함수 `int gcd(int a, int b)`를 작성하시오. (main은 최대공약수와 최소공배수를 출력해요)\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n2 90\n12 3420\n9 6003\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d %d\\n\", gcd(10, 18), 10 / gcd(10, 18) * 18);\n    printf(\"%d %d\\n\", gcd(180, 228), 180 / gcd(180, 228) * 228);\n    printf(\"%d %d\\n\", gcd(261, 207), 261 / gcd(261, 207) * 207);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n",
+   "explanation": "a를 b로 나눈 나머지 r에 대해 gcd(a, b) = gcd(b, r)이에요. 나머지가 0이 되면 그때의 a가 답이에요. 최소공배수는 a / gcd * b예요."
+  }
+ ]
+}

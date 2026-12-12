@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "끝나지 않는 재귀",
+   "difficulty": "쉬움",
+   "topic": "재귀 종료 조건",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 1부터 3까지의 합을 재귀로 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n6\n```\n",
+   "code": "#include <stdio.h>\nint sum_to(int n) {\n    return n + sum_to(n - 1);\n}\nint main(void) {\n    printf(\"%d\\n\", sum_to(3));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "종료 조건이 없어서 스택이 넘칠 때까지 호출돼요. `if (n == 0) return 0;`을 맨 앞에 넣어요.",
+   "answer_code": "#include <stdio.h>\nint sum_to(int n) {\n    if (n == 0) return 0;\n    return n + sum_to(n - 1);\n}\nint main(void) {\n    printf(\"%d\\n\", sum_to(3));\n    return 0;\n}\n",
+   "explanation": "재귀 함수는 반드시 더 이상 호출하지 않는 경우(기저 조건)가 있어야 해요."
+  },
+  {
+   "title": "문자 종류 세기",
+   "difficulty": "보통",
+   "topic": "ctype.h 함수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    char s[] = \"Hello World 2026!\";\n    int up = 0, low = 0, dig = 0, sp = 0, etc = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (isupper(s[i])) up++;\n        else if (islower(s[i])) low++;\n        else if (isdigit(s[i])) dig++;\n        else if (isspace(s[i])) sp++;\n        else etc++;\n    }\n    printf(\"%d %d %d %d %d\\n\", up, low, dig, sp, etc);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "isupper, islower, isdigit, isspace로 문자 종류를 판별해요. 어느 것에도 안 맞으면 기타로 세요.",
+   "answer": "`2 8 4 2 1`"
+  },
+  {
+   "title": "재귀로 2진수 출력",
+   "difficulty": "어려움",
+   "topic": "재귀 함수",
+   "type": "함수 작성",
+   "question": "양의 정수 n을 2진수로 출력하는 함수 `void print_bin(int n)`을 재귀로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n1011111\n111010\n11110\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    print_bin(95); printf(\"\\n\");\n    print_bin(58); printf(\"\\n\");\n    print_bin(30); printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "void print_bin(int n) {\n    if (n >= 2) print_bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n",
+   "explanation": "나머지를 출력하기 전에 몫을 먼저 재귀로 출력하면 윗자리부터 순서대로 찍혀요."
+  }
+ ]
+}

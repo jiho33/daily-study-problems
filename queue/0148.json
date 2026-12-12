@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터의 멤버 접근",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수에 10점을 더하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nKang 83\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p.score += 10;\n}\nint main(void) {\n    struct student s = {\"Kang\", 73};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p는 포인터라 . 연산자를 쓸 수 없어요. `p->score += 10;`(또는 `(*p).score`)으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p->score += 10;\n}\nint main(void) {\n    struct student s = {\"Kang\", 73};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "explanation": "구조체 변수는 ., 구조체 포인터는 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "구조체 배열",
+   "difficulty": "쉬움",
+   "topic": "구조체 배열",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nint main(void) {\n    struct student s[4] = {{\"Yoon\", 80}, {\"Kim\", 84}, {\"Park\", 79}, {\"Cho\", 84}};\n    int sum = 0, top = 0;\n    for (int i = 0; i < 4; i++) {\n        sum += s[i].score;\n        if (s[i].score > s[top].score) top = i;\n    }\n    printf(\"%.2f %s\\n\", (double)sum / 4, s[top].name);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "s[i].score처럼 배열 원소를 고른 뒤 멤버에 접근해요. 최고점은 첨자를 기억해 두면 이름도 함께 알 수 있어요.",
+   "answer": "`81.75 Kim`"
+  },
+  {
+   "title": "typedef와 열거형",
+   "difficulty": "보통",
+   "topic": "typedef, enum",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\ntypedef enum { MON, TUE, WED, THU, FRI, SAT, SUN } Day;\ntypedef struct { Day day; int hours; } Work;\nint main(void) {\n    Work w[3] = {{4, 3}, {SAT, 5}, {MON + 2, 4}};\n    int weekend = 0;\n    for (int i = 0; i < 3; i++)\n        if (w[i].day >= SAT) weekend += w[i].hours;\n    printf(\"%d %d %d\\n\", w[0].day, w[2].day, weekend);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "열거형 상수는 0부터 차례로 정수 값을 가져요. typedef로 struct, enum 키워드 없이 자료형 이름을 쓸 수 있어요.",
+   "answer": "`4 2 5`"
+  }
+ ]
+}

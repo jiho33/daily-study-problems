@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "while과 do while의 차이",
+   "difficulty": "쉬움",
+   "topic": "do while",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 11, a = 0, b = 0;\n    while (n < 5) {\n        a++;\n        n++;\n    }\n    n = 11;\n    do {\n        b++;\n        n++;\n    } while (n < 5);\n    printf(\"%d %d %d\\n\", a, b, n);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "while은 조건을 먼저 검사해서 한 번도 실행하지 않을 수 있지만, do while은 몸체를 먼저 한 번 실행한 뒤 검사해요.",
+   "answer": "`0 1 12`"
+  },
+  {
+   "title": "정수 뒤집기",
+   "difficulty": "보통",
+   "topic": "while 문",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n2621\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 1262, rev = 0;\n    while (n != 0) {\n        rev = __①__;\n        n = __②__;\n    }\n    printf(\"%d\\n\", rev);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `rev * 10 + n % 10`  ② `n / 10`",
+   "explanation": "일의 자리를 꺼내 rev 뒤에 붙이고(rev*10+d), n에서는 일의 자리를 지워요."
+  },
+  {
+   "title": "소수 판별 함수",
+   "difficulty": "보통",
+   "topic": "반복문",
+   "type": "함수 작성",
+   "question": "n이 소수면 1, 아니면 0을 돌려주는 함수 `int is_prime(int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n19 23 29 31 37 41 43 47 53 59 61 \n11개\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int cnt = 0;\n    for (int n = 19; n <= 65; n++)\n        if (is_prime(n)) {\n            printf(\"%d \", n);\n            cnt++;\n        }\n    printf(\"\\n%d개\\n\", cnt);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int is_prime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++)\n        if (n % i == 0) return 0;\n    return 1;\n}\n",
+   "explanation": "2부터 나눠 보고 나누어떨어지면 소수가 아니에요. i*i <= n까지만 확인해도 충분해요. 1 이하는 소수가 아니에요."
+  }
+ ]
+}

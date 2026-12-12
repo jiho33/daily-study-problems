@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "= 와 == 혼동",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자, 관계 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 개수가 0이면 '비어 있음', 아니면 개수를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n5개\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int count = 5;\n    if (count = 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`if (count = 0)`은 비교가 아니라 count에 0을 대입하고, 그 값 0이 거짓이 돼요. `==`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int count = 5;\n    if (count == 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "explanation": "대입식도 값을 가져서 컴파일 오류가 나지 않아요. 상수를 왼쪽에 쓰는 습관(0 == count)으로 막을 수도 있어요."
+  },
+  {
+   "title": "비트 연산자",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 19, b = 16;\n    printf(\"%d %d %d\\n\", a & b, a | b, a ^ b);\n    printf(\"%d %d\\n\", a << 2, a >> 1);\n    printf(\"%d\\n\", ~a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "2진수로 바꿔서 계산해요. 19 = 10011(2), 16 = 10000(2). <<n은 2^n을 곱하는 것과 같고, ~a는 -(a+1)이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "16 19 3\n76 9\n-20",
+   "answer_lang": "text"
+  },
+  {
+   "title": "전위·후위 증감 연산자",
+   "difficulty": "보통",
+   "topic": "증감 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 8;\n    int b = a++ + 2;\n    int c = ++a * 2;\n    int d = a--;\n    d = d - --a;\n    printf(\"%d %d %d %d\\n\", a, b, c, d);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "a++는 원래 값을 식에 쓰고 나서 1 증가, ++a는 먼저 1 증가한 값을 써요. 한 문장씩 a의 값을 따라가 보세요.",
+   "answer": "`8 10 20 2`"
+  }
+ ]
+}

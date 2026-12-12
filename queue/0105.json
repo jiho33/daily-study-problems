@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "잘못된 파일 모드",
+   "difficulty": "쉬움",
+   "topic": "fopen",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 파일에 19를 쓰고 다시 읽어 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n19\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"r\");\n    fprintf(fp, \"%d\\n\", 19);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "쓰려는 파일을 \"r\"로 열었어요. 파일이 없으면 NULL이 되고, 있어도 쓸 수 없어요. 처음 fopen을 \"w\"로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"w\");\n    fprintf(fp, \"%d\\n\", 19);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "explanation": "fopen이 NULL을 돌려주는지 검사하는 습관을 들이면 이런 실수를 바로 찾을 수 있어요."
+  },
+  {
+   "title": "rewind로 다시 읽기",
+   "difficulty": "보통",
+   "topic": "rewind, w+ 모드",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"n.txt\", \"w+\");\n    fprintf(fp, \"15 13 14 8\");\n    rewind(fp);\n    int x, max = 0, sum = 0;\n    while (fscanf(fp, \"%d\", &x) == 1) if (x > max) max = x;\n    rewind(fp);\n    while (fscanf(fp, \"%d\", &x) == 1) sum += max - x;\n    fclose(fp);\n    printf(\"%d %d\\n\", max, sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "\"w+\"는 읽기와 쓰기를 함께 해요. rewind로 파일 위치를 처음으로 되돌리면 다시 읽을 수 있어요.",
+   "answer": "`15 10`"
+  },
+  {
+   "title": "\"w\" 모드와 \"a\" 모드",
+   "difficulty": "보통",
+   "topic": "파일 열기 모드",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"log.txt\", \"w\");\n    fprintf(fp, \"cherry\\n\");\n    fclose(fp);\n    fp = fopen(\"log.txt\", \"a\");\n    fprintf(fp, \"grape\\n\");\n    fclose(fp);\n    fp = fopen(\"log.txt\", \"w\");\n    fprintf(fp, \"grape!\\n\");\n    fclose(fp);\n    fp = fopen(\"log.txt\", \"a\");\n    fprintf(fp, \"cherry?\\n\");\n    fclose(fp);\n    char buf[50];\n    fp = fopen(\"log.txt\", \"r\");\n    while (fgets(buf, sizeof(buf), fp)) printf(\"%s\", buf);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "\"w\"는 파일을 새로 만들어 기존 내용을 지우고, \"a\"는 기존 내용 뒤에 이어 써요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "grape!\ncherry?",
+   "answer_lang": "text"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "toupper와 tolower",
+   "difficulty": "쉬움",
+   "topic": "문자 처리",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    char s[] = \"c programming\";\n    for (int i = 0; s[i]; i++) {\n        if (i % 2 == 0) s[i] = toupper(s[i]);\n        else s[i] = tolower(s[i]);\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "짝수 번째(0, 2, 4…)는 대문자, 홀수 번째는 소문자로 바꿔요. 공백과 숫자는 바뀌지 않아요.",
+   "answer": "`C PrOgRaMmInG`"
+  },
+  {
+   "title": "문자열을 ==로 비교",
+   "difficulty": "쉬움",
+   "topic": "문자열 비교",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 두 문자열이 같으면 '일치'를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n일치\n```\n",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char input[20];\n    strcpy(input, \"guest\");\n    if (input == \"guest\") printf(\"일치\\n\");\n    else printf(\"불일치\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "==는 주소를 비교해요. `strcmp(input, \"guest\") == 0`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char input[20];\n    strcpy(input, \"guest\");\n    if (strcmp(input, \"guest\") == 0) printf(\"일치\\n\");\n    else printf(\"불일치\\n\");\n    return 0;\n}\n",
+   "explanation": "문자열 내용 비교는 strcmp, 복사는 strcpy를 써야 해요."
+  },
+  {
+   "title": "회문 판별",
+   "difficulty": "보통",
+   "topic": "문자열",
+   "type": "함수 작성",
+   "question": "앞뒤로 읽어도 같은 문자열(회문)이면 1, 아니면 0을 돌려주는 함수 `int is_palindrome(const char *s)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nracecar: 1\nc: 1\nlevel: 1\nabba: 1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"racecar: %d\\n\", is_palindrome(\"racecar\"));\n    printf(\"c: %d\\n\", is_palindrome(\"c\"));\n    printf(\"level: %d\\n\", is_palindrome(\"level\"));\n    printf(\"abba: %d\\n\", is_palindrome(\"abba\"));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int is_palindrome(const char *s) {\n    int i = 0, j = strlen(s) - 1;\n    while (i < j) {\n        if (s[i] != s[j]) return 0;\n        i++;\n        j--;\n    }\n    return 1;\n}\n",
+   "explanation": "양 끝에서 가운데로 오며 글자를 비교해요. 하나라도 다르면 바로 0을 돌려줘요."
+  }
+ ]
+}

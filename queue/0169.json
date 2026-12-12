@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "switch로 학점 함수",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "함수 작성",
+   "question": "점수(0~100)를 받아 90 이상 'A', 80 이상 'B', 70 이상 'C', 60 이상 'D', 나머지 'F'를 돌려주는 함수 `char grade(int score)`를 switch 문으로 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n88:B 64:D 20:F 5:F\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int s[] = {88, 64, 20, 5};\n    for (int i = 0; i < 4; i++)\n        printf(\"%d:%c \", s[i], grade(s[i]));\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "char grade(int score) {\n    switch (score / 10) {\n    case 10:\n    case 9: return 'A';\n    case 8: return 'B';\n    case 7: return 'C';\n    case 6: return 'D';\n    default: return 'F';\n    }\n}\n",
+   "explanation": "score / 10으로 십의 자리를 구하면 case 상수로 나눌 수 있어요. 100점은 10이 되므로 case 10도 필요해요."
+  },
+  {
+   "title": "switch로 사칙연산",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint calc(int a, char op, int b) {\n    switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return a / b;\n    default: return -1;\n    }\n}\nint main(void) {\n    printf(\"%d %d %d\\n\", calc(22, '/', 5), calc(22, '*', 5), calc(22, '+', 5));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "문자 상수도 case에 쓸 수 있어요. 처리하지 않은 연산자('%')는 default로 가서 -1이 돼요.",
+   "answer": "`4 110 27`"
+  },
+  {
+   "title": "윤년 조건",
+   "difficulty": "보통",
+   "topic": "논리 연산자",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n2000 윤년\n2023 평년\n2400 윤년\n2100 평년\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int y[] = {2000, 2023, 2400, 2100};\n    for (int i = 0; i < 4; i++) {\n        if ((y[i] % 4 == 0 && y[i] __①__) __②__ y[i] __③__)\n            printf(\"%d 윤년\\n\", y[i]);\n        else\n            printf(\"%d 평년\\n\", y[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `% 100 != 0`  ② `||`  ③ `% 400 == 0`",
+   "explanation": "4로 나누어떨어지되 100으로는 안 나누어떨어지거나, 400으로 나누어떨어지면 윤년이에요."
+  }
+ ]
+}

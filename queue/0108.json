@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "printf 변환 명세",
+   "difficulty": "보통",
+   "topic": "printf 형식",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n[  729][729  ]\n[72.2][   72.18]\n[X][88]\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int i = 729;\n    double f = 72.178;\n    char c = 'X';\n    printf(\"[%5d][__①__]\\n\", i, i);\n    printf(\"[%.1f][__②__]\\n\", f, f);\n    printf(\"__③__\\n\", c, c);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `%-5d`  ② `%8.2f`  ③ `[%c][%d]`",
+   "explanation": "%-5d는 5칸 왼쪽 정렬, %8.2f는 전체 8칸에 소수점 아래 2자리예요. 문자를 %d로 찍으면 아스키 코드가 나와요."
+  },
+  {
+   "title": "실수 출력 자릿수",
+   "difficulty": "보통",
+   "topic": "printf 형식 지정자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    double v = 50.363;\n    printf(\"[%8.2f]\\n\", v);\n    printf(\"[%-8.1f]\\n\", v);\n    printf(\"[%.0f]\\n\", v);\n    printf(\"[%f]\\n\", v);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "%8.2f는 전체 8칸에 소수점 아래 2자리(반올림), %.0f는 정수 부분만(반올림), %f는 기본 소수점 아래 6자리예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "[   50.36]\n[50.4    ]\n[50]\n[50.363000]",
+   "answer_lang": "text"
+  },
+  {
+   "title": "입력 유효성 검사와 재시도",
+   "difficulty": "어려움",
+   "topic": "scanf 반환값, 입력 버퍼",
+   "type": "함수 작성",
+   "question": "0~100 사이의 정수 점수를 읽어 돌려주는 함수 `int read_score(void)`를 작성하시오. 숫자가 아니면 \"숫자가 아니에요\", 범위 밖이면 \"범위 밖이에요\"를 출력하고 다시 입력받아요.\n\n아래 main()으로 실행했을 때 키보드 입력이\n```text\nabc\n134\n95\n```\n이면 출력이 다음과 같아야 해요.\n```text\n숫자가 아니에요\n범위 밖이에요\n입력된 점수: 95\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int s = read_score();\n    printf(\"입력된 점수: %d\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int read_score(void) {\n    int s;\n    while (1) {\n        if (scanf(\"%d\", &s) != 1) {\n            while (getchar() != '\\n')\n                ;\n            printf(\"숫자가 아니에요\\n\");\n        } else if (s < 0 || s > 100) {\n            printf(\"범위 밖이에요\\n\");\n        } else {\n            return s;\n        }\n    }\n}\n",
+   "explanation": "scanf는 읽어 들인 항목 수를 돌려줘요. 실패하면 잘못된 입력이 버퍼에 남으므로 getchar()로 줄 끝까지 비워야 다시 읽을 수 있어요."
+  }
+ ]
+}

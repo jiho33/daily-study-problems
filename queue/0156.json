@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "배열 범위를 벗어난 반복",
+   "difficulty": "쉬움",
+   "topic": "배열 첨자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 배열 원소 5개의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n68\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a[5] = {17, 16, 4, 14, 17};\n    int sum = 0;\n    for (int i = 1; i <= 5; i++)\n        sum += a[i];\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "첨자는 0~4예요. `for (int i = 0; i < 5; i++)`로 고쳐요. a[5]는 배열 밖이라 결과를 알 수 없어요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int a[5] = {17, 16, 4, 14, 17};\n    int sum = 0;\n    for (int i = 0; i < 5; i++)\n        sum += a[i];\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "explanation": "C는 배열 범위를 검사하지 않아요. 범위를 벗어나도 컴파일 오류가 나지 않으니 더 조심해야 해요."
+  },
+  {
+   "title": "행 크기를 생략한 2차원 배열",
+   "difficulty": "보통",
+   "topic": "2차원 배열",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (int는 4바이트)",
+   "code": "#include <stdio.h>\nint main(void) {\n    int m[][4] = {7, 4, 8, 2, 7};\n    int rows = sizeof(m) / sizeof(m[0]);\n    printf(\"%d %zu %zu\\n\", rows, sizeof(m[0]), sizeof(m));\n    printf(\"%d %d\\n\", m[1][0], m[rows - 1][4 - 1]);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "열이 4개라서 값 5개는 4개씩 행을 채우고, 모자란 칸은 0이에요. 행 수는 (값 개수 ÷ 열 수)를 올림한 값이에요. int는 4바이트로 가정해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "2 16 32\n7 0",
+   "answer_lang": "text"
+  },
+  {
+   "title": "배열 뒤집기",
+   "difficulty": "보통",
+   "topic": "배열",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n17 3 46 9 49 45 26 43\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a[] = {43, 26, 45, 49, 9, 46, 3, 17};\n    int n = sizeof(a) / sizeof(a[0]);\n    for (int i = 0; i < __①__; i++) {\n        int tmp = a[i];\n        __②__;\n        a[n - 1 - i] = tmp;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `n / 2`  ② `a[i] = a[n - 1 - i]`",
+   "explanation": "앞쪽 i번째와 뒤쪽 n-1-i번째를 바꾸며, 절반까지만 돌아야 원래대로 되돌아가지 않아요."
+  }
+ ]
+}

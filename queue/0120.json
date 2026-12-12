@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "잘못된 파일 모드",
+   "difficulty": "쉬움",
+   "topic": "fopen",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 파일에 33을 쓰고 다시 읽어 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n33\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"r\");\n    fprintf(fp, \"%d\\n\", 33);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "쓰려는 파일을 \"r\"로 열었어요. 파일이 없으면 NULL이 되고, 있어도 쓸 수 없어요. 처음 fopen을 \"w\"로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"w\");\n    fprintf(fp, \"%d\\n\", 33);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "explanation": "fopen이 NULL을 돌려주는지 검사하는 습관을 들이면 이런 실수를 바로 찾을 수 있어요."
+  },
+  {
+   "title": "fgetc로 문자 세기",
+   "difficulty": "보통",
+   "topic": "fgetc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    FILE *fp = fopen(\"t.txt\", \"w\");\n    fputs(\"Hello, World!\\nC file IO\\n\", fp);\n    fclose(fp);\n    fp = fopen(\"t.txt\", \"r\");\n    int c, ch = 0, ln = 0, alpha = 0;\n    while ((c = fgetc(fp)) != EOF) {\n        ch++;\n        if (c == '\\n') ln++;\n        if (isalpha(c)) alpha++;\n    }\n    fclose(fp);\n    printf(\"%d %d %d\\n\", ch, ln, alpha);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fgetc는 한 글자씩 읽고 끝에서 EOF를 돌려줘요. EOF와 비교하려면 c를 char가 아닌 int로 선언해야 해요.",
+   "answer": "`24 2 17`"
+  },
+  {
+   "title": "fgets로 줄 수 세기",
+   "difficulty": "보통",
+   "topic": "fgets, fputs",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    FILE *fp = fopen(\"src.txt\", \"w\");\n    fputs(\"\\nint main\\nfor (;;)\\nreturn 0;\\n\", fp);\n    fclose(fp);\n    char buf[100];\n    int lines = 0, chars = 0;\n    fp = fopen(\"src.txt\", \"r\");\n    while (fgets(buf, sizeof(buf), fp) != NULL) {\n        lines++;\n        chars += strlen(buf);\n    }\n    fclose(fp);\n    printf(\"%d %d\\n\", lines, chars);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "fgets는 한 줄을 '\\n'까지 포함해서 읽어요. 그래서 글자 수에는 줄바꿈 문자도 들어가요.",
+   "answer": "`4 29`"
+  }
+ ]
+}

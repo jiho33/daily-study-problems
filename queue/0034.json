@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "범위 조건 쓰기",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수가 90~100이면 A를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nA 아님\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int score = 40;\n    if (90 <= score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`90 <= score <= 100`은 (90 <= score)의 결과 0이나 1을 100과 비교하므로 항상 참이에요. `score >= 90 && score <= 100`으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int score = 40;\n    if (score >= 90 && score <= 100)\n        printf(\"A\\n\");\n    else\n        printf(\"A 아님\\n\");\n    return 0;\n}\n",
+   "explanation": "C에는 수학처럼 연결된 비교가 없어요. 두 조건을 &&로 이어야 해요."
+  },
+  {
+   "title": "switch로 사칙연산",
+   "difficulty": "쉬움",
+   "topic": "switch",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint calc(int a, char op, int b) {\n    switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return a / b;\n    default: return -1;\n    }\n}\nint main(void) {\n    printf(\"%d %d %d\\n\", calc(23, '/', 2), calc(23, '-', 2), calc(23, '*', 2));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "문자 상수도 case에 쓸 수 있어요. 처리하지 않은 연산자('%')는 default로 가서 -1이 돼요.",
+   "answer": "`11 21 46`"
+  },
+  {
+   "title": "윤년 판별 함수",
+   "difficulty": "쉬움",
+   "topic": "논리 연산자",
+   "type": "함수 작성",
+   "question": "윤년이면 1, 아니면 0을 돌려주는 함수 `int is_leap(int y)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4\n0 1 1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int cnt = 0;\n    for (int y = 1891; y <= 1909; y++)\n        if (is_leap(y)) cnt++;\n    printf(\"%d\\n\", cnt);\n    printf(\"%d %d %d\\n\", is_leap(1900), is_leap(2000), is_leap(2024));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int is_leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\n}\n",
+   "explanation": "관계·논리 연산 결과가 이미 1 또는 0이라 식을 그대로 return해도 돼요."
+  }
+ ]
+}

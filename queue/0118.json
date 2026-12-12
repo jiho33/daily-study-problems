@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터 매개변수",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\nPark 72\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid curve(__①__, int k) {\n    __②__ += k;\n}\nint main(void) {\n    struct student s = {\"Park\", 67};\n    curve(__③__, 5);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `struct student *p`  ② `p->score`  ③ `&s`",
+   "explanation": "원본을 바꾸려면 구조체 주소를 넘기고 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "구조체 비교",
+   "difficulty": "쉬움",
+   "topic": "구조체 연산",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 두 점이 같은지 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n같음\n```\n",
+   "code": "#include <stdio.h>\nstruct point { int x, y; };\nint main(void) {\n    struct point a = {3, 8}, b = {3, 8};\n    if (a == b) printf(\"같음\\n\");\n    else printf(\"다름\\n\");\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "구조체에는 == 연산자를 쓸 수 없어서 컴파일 오류가 나요. `a.x == b.x && a.y == b.y`처럼 멤버별로 비교해요.",
+   "answer_code": "#include <stdio.h>\nstruct point { int x, y; };\nint main(void) {\n    struct point a = {3, 8}, b = {3, 8};\n    if (a.x == b.x && a.y == b.y) printf(\"같음\\n\");\n    else printf(\"다름\\n\");\n    return 0;\n}\n",
+   "explanation": "구조체는 대입(=)은 되지만 비교 연산은 안 돼요."
+  },
+  {
+   "title": "-> 연산자",
+   "difficulty": "보통",
+   "topic": "구조체 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct student { char *name; int score; };\nint main(void) {\n    struct student s = {\"Choi\", 67};\n    struct student *p = &s;\n    p->score += 5;\n    (*p).score -= 2;\n    printf(\"%s %d %c %c\\n\", p->name, s.score, *p->name, p->name[1]);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "p->score는 (*p).score와 같아요. *p->name은 *(p->name)이라서 이름의 첫 글자예요.",
+   "answer": "`Choi 70 C h`"
+  }
+ ]
+}

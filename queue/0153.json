@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구분자를 넣은 scanf 입력",
+   "difficulty": "쉬움",
+   "topic": "scanf",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.\n\n키보드 입력:\n```text\n2026-1-11\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int year, month, day;\n    scanf(\"%d-%d-%d\", &year, &month, &day);\n    printf(\"%d년 %d월 %d일\\n\", year, month, day);\n    printf(\"%04d/%02d/%02d\\n\", year, month, day);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "형식 문자열의 '-'는 입력에서 같은 글자를 확인만 하고 저장하지 않아요. %02d는 2칸을 0으로 채워요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "2026년 1월 11일\n2026/01/11",
+   "answer_lang": "text"
+  },
+  {
+   "title": "입력 유효성 검사와 재시도",
+   "difficulty": "어려움",
+   "topic": "scanf 반환값, 입력 버퍼",
+   "type": "함수 작성",
+   "question": "0~100 사이의 정수 점수를 읽어 돌려주는 함수 `int read_score(void)`를 작성하시오. 숫자가 아니면 \"숫자가 아니에요\", 범위 밖이면 \"범위 밖이에요\"를 출력하고 다시 입력받아요.\n\n아래 main()으로 실행했을 때 키보드 입력이\n```text\nabc\n257\n62\n```\n이면 출력이 다음과 같아야 해요.\n```text\n숫자가 아니에요\n범위 밖이에요\n입력된 점수: 62\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int s = read_score();\n    printf(\"입력된 점수: %d\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int read_score(void) {\n    int s;\n    while (1) {\n        if (scanf(\"%d\", &s) != 1) {\n            while (getchar() != '\\n')\n                ;\n            printf(\"숫자가 아니에요\\n\");\n        } else if (s < 0 || s > 100) {\n            printf(\"범위 밖이에요\\n\");\n        } else {\n            return s;\n        }\n    }\n}\n",
+   "explanation": "scanf는 읽어 들인 항목 수를 돌려줘요. 실패하면 잘못된 입력이 버퍼에 남으므로 getchar()로 줄 끝까지 비워야 다시 읽을 수 있어요."
+  },
+  {
+   "title": "괄호 없는 매크로의 함정",
+   "difficulty": "어려움",
+   "topic": "#define 매크로",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define SQ1(x) x * x\n#define SQ2(x) ((x) * (x))\nint main(void) {\n    int a = 5;\n    printf(\"%d %d\\n\", SQ1(a + 1), SQ2(a + 1));\n    printf(\"%d %d\\n\", 100 / SQ1(a), 100 / SQ2(a));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "매크로는 글자 그대로 바뀌어요. SQ1(a + 1)은 a + 1 * a + 1 = 11이 되고, 100 / SQ1(a)는 100 / a * a = 100이에요. 인자와 전체를 괄호로 감싼 SQ2가 의도대로 동작해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "11 36\n100 4",
+   "answer_lang": "text"
+  }
+ ]
+}

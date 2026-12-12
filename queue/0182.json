@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "= 와 == 혼동",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자, 관계 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 개수가 0이면 '비어 있음', 아니면 개수를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n1개\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int count = 1;\n    if (count = 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`if (count = 0)`은 비교가 아니라 count에 0을 대입하고, 그 값 0이 거짓이 돼요. `==`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int count = 1;\n    if (count == 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "explanation": "대입식도 값을 가져서 컴파일 오류가 나지 않아요. 상수를 왼쪽에 쓰는 습관(0 == count)으로 막을 수도 있어요."
+  },
+  {
+   "title": "관계·논리 연산 결과",
+   "difficulty": "쉬움",
+   "topic": "관계 연산자, 논리 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 2, b = 3, c = 2;\n    printf(\"%d %d %d\\n\", a > b, a == b, a != b);\n    printf(\"%d %d\\n\", a > b && c, a < b || c);\n    printf(\"%d %d\\n\", !c, !!a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "관계·논리 연산의 결과는 참이면 1, 거짓이면 0이에요. 0이 아닌 값은 모두 참으로 취급해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 0 1\n0 1\n0 1",
+   "answer_lang": "text"
+  },
+  {
+   "title": "축약 대입 연산자",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int x = 9;\n    x += 2;\n    printf(\"%d \", x);\n    x *= 4;\n    printf(\"%d \", x);\n    x %= 5;\n    printf(\"%d \", x);\n    x -= 1;\n    printf(\"%d\\n\", x);\n    x *= 2 + 3;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "x op= y는 x = x op y와 같아요. 마지막 x *= 2 + 3은 오른쪽 전체가 먼저 계산돼서 x = x * (2 + 3)이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "11 44 4 3\n15",
+   "answer_lang": "text"
+  }
+ ]
+}

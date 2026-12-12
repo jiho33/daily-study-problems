@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "잘못된 파일 모드",
+   "difficulty": "쉬움",
+   "topic": "fopen",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 파일에 78을 쓰고 다시 읽어 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n78\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"r\");\n    fprintf(fp, \"%d\\n\", 78);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "쓰려는 파일을 \"r\"로 열었어요. 파일이 없으면 NULL이 되고, 있어도 쓸 수 없어요. 처음 fopen을 \"w\"로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"score.txt\", \"w\");\n    fprintf(fp, \"%d\\n\", 78);\n    fclose(fp);\n    fp = fopen(\"score.txt\", \"r\");\n    int x = 0;\n    fscanf(fp, \"%d\", &x);\n    printf(\"%d\\n\", x);\n    fclose(fp);\n    return 0;\n}\n",
+   "explanation": "fopen이 NULL을 돌려주는지 검사하는 습관을 들이면 이런 실수를 바로 찾을 수 있어요."
+  },
+  {
+   "title": "rewind로 다시 읽기",
+   "difficulty": "보통",
+   "topic": "rewind, w+ 모드",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"n.txt\", \"w+\");\n    fprintf(fp, \"2 8 11 11\");\n    rewind(fp);\n    int x, max = 0, sum = 0;\n    while (fscanf(fp, \"%d\", &x) == 1) if (x > max) max = x;\n    rewind(fp);\n    while (fscanf(fp, \"%d\", &x) == 1) sum += max - x;\n    fclose(fp);\n    printf(\"%d %d\\n\", max, sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "\"w+\"는 읽기와 쓰기를 함께 해요. rewind로 파일 위치를 처음으로 되돌리면 다시 읽을 수 있어요.",
+   "answer": "`11 12`"
+  },
+  {
+   "title": "파일 복사",
+   "difficulty": "보통",
+   "topic": "fgetc, fputc",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n15바이트 복사\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    FILE *src = fopen(\"a.txt\", \"w\");\n    fputs(\"copy me\\nline 2\\n\", src);\n    fclose(src);\n    src = fopen(\"a.txt\", \"r\");\n    FILE *dst = __①__;\n    int c, n = 0;\n    while (__②__) {\n        __③__;\n        n++;\n    }\n    fclose(src);\n    fclose(dst);\n    printf(\"%d바이트 복사\\n\", n);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `fopen(\"b.txt\", \"w\")`  ② `(c = fgetc(src)) != EOF`  ③ `fputc(c, dst)`",
+   "explanation": "원본은 읽기, 사본은 쓰기 모드로 열고 한 글자씩 읽어 그대로 써요."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "scanf에서 빠진 &",
+   "difficulty": "쉬움",
+   "topic": "scanf, 주소 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 두 정수를 입력받아 합을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n30\n```\n키보드 입력:\n```text\n4 26\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", a, b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "scanf에는 값을 저장할 변수의 주소를 넘겨야 해요. `&a, &b`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+   "explanation": "주소 대신 쓰레기 값을 주소로 쓰게 되어 프로그램이 죽거나 엉뚱한 곳에 써요."
+  },
+  {
+   "title": "#ifdef와 #if의 차이",
+   "difficulty": "보통",
+   "topic": "조건부 컴파일",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#define DEBUG 0\nint main(void) {\n    int x = 7;\n#ifdef DEBUG\n    printf(\"A %d\\n\", x);\n#endif\n#if DEBUG\n    printf(\"B %d\\n\", x * 2);\n#else\n    printf(\"C %d\\n\", x * 3);\n#endif\n#ifndef RELEASE\n    printf(\"D\\n\");\n#endif\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "#ifdef는 매크로가 정의되어 있기만 하면 참이고, #if는 값이 0이 아니어야 참이에요. DEBUG가 0으로 정의돼 있어요. RELEASE는 정의되지 않았어요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "A 7\nC 21\nD",
+   "answer_lang": "text"
+  },
+  {
+   "title": "printf 출력 폭과 정렬",
+   "difficulty": "보통",
+   "topic": "printf 형식 지정자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 798;\n    printf(\"[%5d][%-5d][%05d]\\n\", n, n, n);\n    printf(\"[%6s][%-6s][%.2s]\\n\", \"Code\", \"Code\", \"Code\");\n    printf(\"[%2d]\\n\", 12345);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "%5d는 5칸 오른쪽 정렬, %-5d는 왼쪽 정렬, %05d는 빈칸을 0으로 채워요. %.2s는 앞의 2글자만 찍어요. 폭보다 길면 폭을 무시해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "[  798][798  ][00798]\n[  Code][Code  ][Co]\n[12345]",
+   "answer_lang": "text"
+  }
+ ]
+}

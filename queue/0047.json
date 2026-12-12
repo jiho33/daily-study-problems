@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "= 와 == 혼동",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자, 관계 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 개수가 0이면 '비어 있음', 아니면 개수를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n2개\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int count = 2;\n    if (count = 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`if (count = 0)`은 비교가 아니라 count에 0을 대입하고, 그 값 0이 거짓이 돼요. `==`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int count = 2;\n    if (count == 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "explanation": "대입식도 값을 가져서 컴파일 오류가 나지 않아요. 상수를 왼쪽에 쓰는 습관(0 == count)으로 막을 수도 있어요."
+  },
+  {
+   "title": "단축 평가",
+   "difficulty": "보통",
+   "topic": "논리 연산자, 단축 평가",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 8, b = 7, n = 0;\n    if (a > b && ++n) n += 10;\n    if (a < b || ++n) n += 100;\n    if (a == b && n++) n += 1000;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "&&는 왼쪽이 거짓이면, ||는 왼쪽이 참이면 오른쪽을 아예 계산하지 않아요. 그래서 ++n이 실행되지 않는 경우가 생겨요.",
+   "answer": "`112`"
+  },
+  {
+   "title": "1인 비트 개수 세기",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "함수 작성",
+   "question": "양의 정수를 2진수로 나타냈을 때 1인 비트의 개수를 돌려주는 함수 `int count_bits(unsigned int x)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n7\n4\n5\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"%d\\n\", count_bits(253));\n    printf(\"%d\\n\", count_bits(210));\n    printf(\"%d\\n\", count_bits(241));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_bits(unsigned int x) {\n    int cnt = 0;\n    while (x) {\n        cnt += x & 1;\n        x >>= 1;\n    }\n    return cnt;\n}\n",
+   "explanation": "x & 1로 맨 오른쪽 비트를 확인하고 x >>= 1로 한 칸씩 밀어요. x가 0이 되면 끝나요."
+  }
+ ]
+}

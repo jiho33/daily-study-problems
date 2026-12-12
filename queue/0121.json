@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "printf 형식 지정자",
+   "difficulty": "쉬움",
+   "topic": "형식 지정자",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n30.99 26 D\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    double pi = 30.9900;\n    int age = 26;\n    char grade = 'D';\n    printf(\"__①__ __②__ __③__\\n\", pi, age, grade);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `%.2f`  ② `%d`  ③ `%c`",
+   "explanation": "실수는 %f(소수 둘째 자리까지는 %.2f), 정수는 %d, 문자는 %c를 써요."
+  },
+  {
+   "title": "정수 나눗셈과 형변환",
+   "difficulty": "쉬움",
+   "topic": "자료형, 형변환",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 95, b = 7;\n    printf(\"%d %d\\n\", a / b, a % b);\n    printf(\"%.2f\\n\", (double)a / b);\n    printf(\"%.2f\\n\", (double)(a / b));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "int끼리 나누면 소수점 아래가 버려져요(95 / 7 = 13). (double)a / b는 a를 먼저 실수로 바꿔서 실수 나눗셈을 하고, (double)(a / b)는 정수 나눗셈 결과 13을 실수로 바꾼 것이라 소수점 아래가 0이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "13 4\n13.57\n13.00",
+   "answer_lang": "text"
+  },
+  {
+   "title": "8진수와 16진수 정수 상수",
+   "difficulty": "보통",
+   "topic": "정수 리터럴",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int x = 043;\n    int y = 0x27;\n    int z = 10;\n    printf(\"%d %d %d\\n\", x, y, z);\n    printf(\"%d\\n\", x + y);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "0으로 시작하면 8진수, 0x로 시작하면 16진수예요. 043는 35, 0x27는 39예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "35 39 10\n74",
+   "answer_lang": "text"
+  }
+ ]
+}

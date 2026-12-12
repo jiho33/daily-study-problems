@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "calloc의 초기값",
+   "difficulty": "쉬움",
+   "topic": "calloc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = (int *)calloc(7, sizeof(int));\n    a[5] = 7;\n    a[6] += 3;\n    for (int i = 0; i < 7; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "calloc은 malloc과 달리 할당한 메모리를 모두 0으로 채워요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 0 0 0 0 7 3 ",
+   "answer_lang": "text"
+  },
+  {
+   "title": "해제한 메모리 사용",
+   "difficulty": "보통",
+   "topic": "free",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 1부터 4까지 넣은 배열의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n10\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    int sum = 0;\n    for (int i = 0; i < 4; i++) a[i] = i + 1;\n    free(a);\n    for (int i = 0; i < 4; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "free한 뒤에 a를 읽고 있어요. free(a)를 합을 구한 뒤로 옮겨요.",
+   "answer_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    int sum = 0;\n    for (int i = 0; i < 4; i++) a[i] = i + 1;\n    for (int i = 0; i < 4; i++) sum += a[i];\n    free(a);\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "explanation": "해제한 메모리는 다른 용도로 쓰일 수 있어 값이 보장되지 않아요. free 뒤에는 a = NULL로 바꿔 두면 안전해요."
+  },
+  {
+   "title": "등차수열 배열 만들기",
+   "difficulty": "보통",
+   "topic": "동적 메모리",
+   "type": "함수 작성",
+   "question": "start부터 step씩 커지는 n개의 정수를 동적 할당한 배열에 담아 돌려주는 함수 `int *make_seq(int start, int step, int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n2 4 6 \n4 8 12 16\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int *a;\n    a = make_seq(2, 2, 3);\n    for (int i = 0; i < 3; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    a = make_seq(4, 4, 4);\n    for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int *make_seq(int start, int step, int n) {\n    int *a = malloc(sizeof(int) * n);\n    if (a == NULL) return NULL;\n    for (int i = 0; i < n; i++) a[i] = start + step * i;\n    return a;\n}\n",
+   "explanation": "함수 안에서 malloc한 메모리는 함수가 끝나도 남아서 주소를 돌려줄 수 있어요. free는 다 쓴 쪽(main)이 해요."
+  }
+ ]
+}

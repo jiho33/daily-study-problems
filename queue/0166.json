@@ -1,0 +1,42 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "printf 형식 지정자",
+   "difficulty": "쉬움",
+   "topic": "형식 지정자",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n23.32 27 D\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    double pi = 23.3200;\n    int age = 27;\n    char grade = 'D';\n    printf(\"__①__ __②__ __③__\\n\", pi, age, grade);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `%.2f`  ② `%d`  ③ `%c`",
+   "explanation": "실수는 %f(소수 둘째 자리까지는 %.2f), 정수는 %d, 문자는 %c를 써요."
+  },
+  {
+   "title": "열거형 상수 값",
+   "difficulty": "쉬움",
+   "topic": "enum",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nenum color { RED, GREEN = 7, BLUE, YELLOW };\nint main(void) {\n    enum color c = BLUE;\n    printf(\"%d %d %d %d\\n\", RED, GREEN, BLUE, YELLOW);\n    printf(\"%d\\n\", c * 2);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "첫 상수는 0부터 시작하고, 값을 지정한 GREEN=7 다음부터 1씩 늘어서 BLUE=8, YELLOW=9예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 7 8 9\n16",
+   "answer_lang": "text"
+  },
+  {
+   "title": "오버플로",
+   "difficulty": "보통",
+   "topic": "자료형 범위, 오버플로",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (gcc 기준)",
+   "code": "#include <stdio.h>\nint main(void) {\n    unsigned char u = 244;\n    u = u + 8;\n    printf(\"%d\\n\", u);\n    signed char sc = 127;\n    sc = sc + 1;\n    printf(\"%d\\n\", sc);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "unsigned char는 0~255만 저장하므로 244+8=252에서 256을 뺀 252가 남아요. signed char는 -128~127이라 127에 1을 더하면 -128이 돼요(대부분의 컴파일러 기준).",
+   "answer": "아래와 같아요.",
+   "answer_code": "252\n-128",
+   "answer_lang": "text"
+  }
+ ]
+}

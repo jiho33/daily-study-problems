@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "구조체 포인터의 멤버 접근",
+   "difficulty": "쉬움",
+   "topic": "구조체 포인터",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 점수에 10점을 더하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nKim 79\n```\n",
+   "code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p.score += 10;\n}\nint main(void) {\n    struct student s = {\"Kim\", 69};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p는 포인터라 . 연산자를 쓸 수 없어요. `p->score += 10;`(또는 `(*p).score`)으로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nstruct student { char name[10]; int score; };\nvoid bonus(struct student *p) {\n    p->score += 10;\n}\nint main(void) {\n    struct student s = {\"Kim\", 69};\n    bonus(&s);\n    printf(\"%s %d\\n\", s.name, s.score);\n    return 0;\n}\n",
+   "explanation": "구조체 변수는 ., 구조체 포인터는 ->로 멤버에 접근해요."
+  },
+  {
+   "title": "구조체 일부 초기화",
+   "difficulty": "쉬움",
+   "topic": "구조체 초기화",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct student {\n    int no;\n    char name[10];\n    double score;\n    int grade;\n};\nint main(void) {\n    struct student s = {1, \"Kim\"};\n    printf(\"%d %s %.1f %d\\n\", s.no, s.name, s.score, s.grade);\n    s.score = 87.5;\n    s.grade = s.no % 4 + 1;\n    printf(\"%d %s %.1f %d\\n\", s.no, s.name, s.score, s.grade);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체도 초기값을 일부만 주면 나머지 멤버는 0(문자열은 빈 문자열)이 돼요. 멤버는 . 연산자로 접근해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "1 Kim 0.0 0\n1 Kim 87.5 2",
+   "answer_lang": "text"
+  },
+  {
+   "title": "-> 연산자",
+   "difficulty": "보통",
+   "topic": "구조체 포인터",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nstruct student { char *name; int score; };\nint main(void) {\n    struct student s = {\"Park\", 73};\n    struct student *p = &s;\n    p->score += 5;\n    (*p).score -= 2;\n    printf(\"%s %d %c %c\\n\", p->name, s.score, *p->name, p->name[1]);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "p->score는 (*p).score와 같아요. *p->name은 *(p->name)이라서 이름의 첫 글자예요.",
+   "answer": "`Park 76 P a`"
+  }
+ ]
+}

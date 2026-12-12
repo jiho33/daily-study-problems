@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "malloc으로 배열 만들기",
+   "difficulty": "쉬움",
+   "topic": "malloc, free",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n = 6;\n    int *a = (int *)malloc(sizeof(int) * n);\n    if (a == NULL) return 1;\n    for (int i = 0; i < n; i++) a[i] = (i + 1) * 5;\n    int sum = 0;\n    for (int i = 0; i < n; i++) sum += *(a + i);\n    printf(\"%d %d %d\\n\", a[0], a[n - 1], sum);\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "malloc은 요청한 바이트만큼 메모리를 잡고 시작 주소를 돌려줘요. 배열처럼 a[i]로 쓰고, 다 쓰면 free해요.",
+   "answer": "`5 30 105`"
+  },
+  {
+   "title": "연결 리스트의 길이와 합",
+   "difficulty": "보통",
+   "topic": "연결 리스트",
+   "type": "함수 작성",
+   "question": "연결 리스트의 노드 값 합을 돌려주고, 노드 개수는 *len에 저장하는 함수 `int list_sum(Node *head, int *len)`을 작성하시오. 노드는 `typedef struct node { int data; struct node *next; } Node;`예요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n4 27\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct node { int data; struct node *next; } Node;\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int v[] = {8, 8, 9, 2};\n    Node *head = NULL;\n    for (int i = 0; i < (int)(sizeof(v) / sizeof(v[0])); i++) {\n        Node *n = malloc(sizeof(Node));\n        n->data = v[i];\n        n->next = head;\n        head = n;\n    }\n    int len;\n    int s = list_sum(head, &len);\n    printf(\"%d %d\\n\", len, s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int list_sum(Node *head, int *len) {\n    int s = 0;\n    *len = 0;\n    for (Node *p = head; p != NULL; p = p->next) {\n        s += p->data;\n        (*len)++;\n    }\n    return s;\n}\n",
+   "explanation": "head부터 p = p->next로 따라가다 NULL이 되면 끝이에요. (*len)++처럼 괄호를 꼭 써야 해요."
+  },
+  {
+   "title": "크기를 늘리다 잃어버린 값",
+   "difficulty": "보통",
+   "topic": "realloc",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 0부터 5까지의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n15\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 3);\n    for (int i = 0; i < 3; i++) a[i] = i;\n    a = malloc(sizeof(int) * 6);\n    for (int i = 3; i < 6; i++) a[i] = i;\n    int sum = 0;\n    for (int i = 0; i < 6; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "크기를 늘릴 때 malloc을 다시 부르면 새 메모리가 생겨 앞의 값이 사라지고, 원래 메모리는 해제할 방법이 없어져요(메모리 누수). `a = realloc(a, sizeof(int) * 6);`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 3);\n    for (int i = 0; i < 3; i++) a[i] = i;\n    a = realloc(a, sizeof(int) * 6);\n    for (int i = 3; i < 6; i++) a[i] = i;\n    int sum = 0;\n    for (int i = 0; i < 6; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    free(a);\n    return 0;\n}\n",
+   "explanation": "realloc은 기존 내용을 유지한 채 크기를 바꿔 줘요."
+  }
+ ]
+}

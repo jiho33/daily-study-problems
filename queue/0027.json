@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "strcpy 직접 만들기",
+   "difficulty": "보통",
+   "topic": "문자열과 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\nstruct\n```\n",
+   "code": "#include <stdio.h>\nvoid my_strcpy(char *dst, const char *src) {\n    while (__①__) {\n        __②__\n        dst++;\n        src++;\n    }\n    __③__\n}\nint main(void) {\n    char buf[20];\n    my_strcpy(buf, \"struct\");\n    printf(\"%s\\n\", buf);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `*src != '\\0'`  ② `*dst = *src;`  ③ `*dst = '\\0';`",
+   "explanation": "'\\0' 전까지 한 글자씩 복사한 뒤, 마지막에 '\\0'을 직접 붙여야 문자열이 끝나요."
+  },
+  {
+   "title": "strtok으로 나누기",
+   "difficulty": "보통",
+   "topic": "문자열 분리",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"void, long, int, struct, char\";\n    int cnt = 0;\n    char *tok = strtok(s, \" ,\");\n    while (tok != NULL) {\n        printf(\"[%s]\", tok);\n        cnt++;\n        tok = strtok(NULL, \" ,\");\n    }\n    printf(\" %d\\n\", cnt);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strtok은 구분 문자 집합의 어느 글자든 만나면 자르고, 연속된 구분 문자는 하나로 봐요. 두 번째부터는 NULL을 넘겨요.",
+   "answer": "`[void][long][int][struct][char] 5`"
+  },
+  {
+   "title": "문자열 상수 바꾸기",
+   "difficulty": "보통",
+   "topic": "문자열 상수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 첫 글자를 대문자로 바꿔 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nWorld\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    char *s = \"world\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "문자열 상수는 읽기 전용 메모리에 있어서 바꾸면 실행 오류가 날 수 있어요. `char s[] = \"world\";`처럼 배열로 선언해요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    char s[] = \"world\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "explanation": "char 배열은 문자열을 복사해 두기 때문에 고칠 수 있어요."
+  }
+ ]
+}

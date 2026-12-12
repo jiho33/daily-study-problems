@@ -1,0 +1,39 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "포인터로 값 바꾸기",
+   "difficulty": "쉬움",
+   "topic": "포인터와 간접 참조",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 17, b = 35;\n    int *p = &a;\n    *p += 5;\n    p = &b;\n    *p = *p * 2;\n    int *q = p;\n    *q -= a;\n    printf(\"%d %d %d\\n\", a, b, *p);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "*p는 p가 가리키는 변수 자체예요. p와 q가 같은 주소를 가리키면 *q를 바꾸는 것은 b를 바꾸는 것과 같아요.",
+   "answer": "`22 48 48`"
+  },
+  {
+   "title": "포인터로 두 값 바꾸기",
+   "difficulty": "쉬움",
+   "topic": "참조에 의한 호출",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n78 10\n```\n",
+   "code": "#include <stdio.h>\nvoid swap(__①__) {\n    int t = *x;\n    __②__\n    *y = t;\n}\nint main(void) {\n    int a = 10, b = 78;\n    swap(__③__);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `int *x, int *y`  ② `*x = *y;`  ③ `&a, &b`",
+   "explanation": "주소를 넘기고 함수 안에서 간접 참조로 바꿔야 main의 변수가 바뀌어요."
+  },
+  {
+   "title": "포인터 구간의 합",
+   "difficulty": "보통",
+   "topic": "포인터 연산",
+   "type": "함수 작성",
+   "question": "begin부터 end 직전까지 원소의 합을 돌려주는 함수 `int sum_range(int *begin, int *end)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n141\n65\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int a[] = {32, 4, 36, 25, 44};\n    int n = sizeof(a) / sizeof(a[0]);\n    printf(\"%d\\n\", sum_range(a, a + n));\n    printf(\"%d\\n\", sum_range(a + 1, a + 4));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int sum_range(int *begin, int *end) {\n    int s = 0;\n    while (begin < end) {\n        s += *begin;\n        begin++;\n    }\n    return s;\n}\n",
+   "explanation": "begin이 end에 닿을 때까지 한 칸씩 옮기며 더해요. end가 가리키는 원소는 포함하지 않아요."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "문자 개수 세기",
+   "difficulty": "쉬움",
+   "topic": "문자열과 포인터",
+   "type": "함수 작성",
+   "question": "문자열 s에서 문자 c가 나오는 횟수를 돌려주는 함수 `int count_char(const char *s, char c)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nm: 1\ns: 4\np: 2\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    const char *s = \"mississippi\";\n    printf(\"m: %d\\n\", count_char(s, 'm'));\n    printf(\"s: %d\\n\", count_char(s, 's'));\n    printf(\"p: %d\\n\", count_char(s, 'p'));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int count_char(const char *s, char c) {\n    int n = 0;\n    for (; *s; s++)\n        if (*s == c) n++;\n    return n;\n}\n",
+   "explanation": "포인터 s를 '\\0'까지 옮기며 *s가 c와 같을 때 세요."
+  },
+  {
+   "title": "중간에 넣은 널 문자",
+   "difficulty": "보통",
+   "topic": "널 문자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"algorithm\";\n    s[5] = '\\0';\n    printf(\"%s %zu\\n\", s, strlen(s));\n    printf(\"%s\\n\", s + 5 + 1);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "%s와 strlen은 '\\0'을 만나면 멈춰요. 뒤쪽 글자는 그대로 남아 있어서 그 주소부터 출력할 수 있어요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "algor 5\nthm",
+   "answer_lang": "text"
+  },
+  {
+   "title": "strcpy 직접 만들기",
+   "difficulty": "보통",
+   "topic": "문자열과 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\narray\n```\n",
+   "code": "#include <stdio.h>\nvoid my_strcpy(char *dst, const char *src) {\n    while (__①__) {\n        __②__\n        dst++;\n        src++;\n    }\n    __③__\n}\nint main(void) {\n    char buf[20];\n    my_strcpy(buf, \"array\");\n    printf(\"%s\\n\", buf);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `*src != '\\0'`  ② `*dst = *src;`  ③ `*dst = '\\0';`",
+   "explanation": "'\\0' 전까지 한 글자씩 복사한 뒤, 마지막에 '\\0'을 직접 붙여야 문자열이 끝나요."
+  }
+ ]
+}

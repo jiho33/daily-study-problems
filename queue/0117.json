@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "strcpy와 strcat",
+   "difficulty": "쉬움",
+   "topic": "문자열 함수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[30] = \"Hello\";\n    char t[30];\n    strcpy(t, s);\n    strcat(s, \"-\");\n    strcat(s, \"World\");\n    strncat(t, \"World\", 2);\n    printf(\"%s %s %zu\\n\", s, t, strlen(s));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "strcpy는 복사, strcat은 뒤에 이어 붙이기, strncat은 앞에서 n글자만 이어 붙여요.",
+   "answer": "`Hello-World HelloWo 11`"
+  },
+  {
+   "title": "문자열 상수 바꾸기",
+   "difficulty": "보통",
+   "topic": "문자열 상수",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 첫 글자를 대문자로 바꿔 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\nSeoul\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    char *s = \"seoul\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "문자열 상수는 읽기 전용 메모리에 있어서 바꾸면 실행 오류가 날 수 있어요. `char s[] = \"seoul\";`처럼 배열로 선언해요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    char s[] = \"seoul\";\n    s[0] = s[0] - 32;\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+   "explanation": "char 배열은 문자열을 복사해 두기 때문에 고칠 수 있어요."
+  },
+  {
+   "title": "회문 판별",
+   "difficulty": "보통",
+   "topic": "문자열",
+   "type": "함수 작성",
+   "question": "앞뒤로 읽어도 같은 문자열(회문)이면 1, 아니면 0을 돌려주는 함수 `int is_palindrome(const char *s)`를 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\nabca: 0\nmoon: 0\nradar: 1\nabba: 1\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    printf(\"abca: %d\\n\", is_palindrome(\"abca\"));\n    printf(\"moon: %d\\n\", is_palindrome(\"moon\"));\n    printf(\"radar: %d\\n\", is_palindrome(\"radar\"));\n    printf(\"abba: %d\\n\", is_palindrome(\"abba\"));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int is_palindrome(const char *s) {\n    int i = 0, j = strlen(s) - 1;\n    while (i < j) {\n        if (s[i] != s[j]) return 0;\n        i++;\n        j--;\n    }\n    return 1;\n}\n",
+   "explanation": "양 끝에서 가운데로 오며 글자를 비교해요. 하나라도 다르면 바로 0을 돌려줘요."
+  }
+ ]
+}

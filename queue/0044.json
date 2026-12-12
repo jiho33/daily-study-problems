@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "동적 배열 할당과 해제",
+   "difficulty": "쉬움",
+   "topic": "malloc, free",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n9\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n = 4;\n    int *a = (int *)__①__;\n    if (__②__) return 1;\n    for (int i = 0; i < n; i++) a[i] = i * i;\n    printf(\"%d\\n\", a[n - 1]);\n    __③__;\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `malloc(sizeof(int) * n)`  ② `a == NULL`  ③ `free(a)`",
+   "explanation": "필요한 바이트 수는 원소 크기 × 개수예요. 할당 실패(NULL)를 검사하고, 다 쓰면 free해요."
+  },
+  {
+   "title": "등차수열 배열 만들기",
+   "difficulty": "보통",
+   "topic": "동적 메모리",
+   "type": "함수 작성",
+   "question": "start부터 step씩 커지는 n개의 정수를 동적 할당한 배열에 담아 돌려주는 함수 `int *make_seq(int start, int step, int n)`을 작성하시오.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n2 5 8 11 14 \n1 3 5\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int *a;\n    a = make_seq(2, 3, 5);\n    for (int i = 0; i < 5; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    a = make_seq(1, 2, 3);\n    for (int i = 0; i < 3; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int *make_seq(int start, int step, int n) {\n    int *a = malloc(sizeof(int) * n);\n    if (a == NULL) return NULL;\n    for (int i = 0; i < n; i++) a[i] = start + step * i;\n    return a;\n}\n",
+   "explanation": "함수 안에서 malloc한 메모리는 함수가 끝나도 남아서 주소를 돌려줄 수 있어요. free는 다 쓴 쪽(main)이 해요."
+  },
+  {
+   "title": "구조체 배열 동적 할당",
+   "difficulty": "보통",
+   "topic": "동적 메모리와 구조체",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct { char name[10]; int score; } Student;\nint main(void) {\n    const char *names[] = {\"Lee\", \"Park\"};\n    int scores[] = {58, 57};\n    Student *s = malloc(sizeof(Student) * 2);\n    for (int i = 0; i < 2; i++) {\n        strcpy(s[i].name, names[i]);\n        (s + i)->score = scores[i] + i;\n    }\n    for (int i = 2 - 1; i >= 0; i--) printf(\"%s:%d \", s[i].name, s[i].score);\n    printf(\"\\n\");\n    free(s);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "s[i].score와 (s + i)->score는 같은 원소예요. i를 더해서 저장했고, 거꾸로 출력해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "Park:58 Lee:58 ",
+   "answer_lang": "text"
+  }
+ ]
+}

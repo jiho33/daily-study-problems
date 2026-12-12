@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "함수 포인터 매개변수",
+   "difficulty": "보통",
+   "topic": "함수 포인터",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n40 76\n```\n",
+   "code": "#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint calc(__①__, int a, int b) {\n    return __②__;\n}\nint main(void) {\n    printf(\"%d %d\\n\", __③__ 38, 2), calc(mul, 38, 2));\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `int (*f)(int, int)`  ② `f(a, b)`  ③ `calc(add,`",
+   "explanation": "함수 포인터 선언은 반환형 (*이름)(매개변수형)이에요. 함수 이름을 그대로 인자로 넘기면 돼요."
+  },
+  {
+   "title": "구조체를 값과 주소로 넘기기",
+   "difficulty": "보통",
+   "topic": "구조체와 함수",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\ntypedef struct { int x, y; } Point;\nvoid move_copy(Point p) { p.x += 10; }\nvoid move_ptr(Point *p) { p->x += 10; p->y *= 2; }\nint main(void) {\n    Point pt = {7, 3};\n    move_copy(pt);\n    printf(\"%d %d\\n\", pt.x, pt.y);\n    move_ptr(&pt);\n    printf(\"%d %d\\n\", pt.x, pt.y);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "구조체도 값으로 넘기면 복사본이 전달돼요. 원본을 바꾸려면 주소를 넘기고 ->로 접근해요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "7 3\n17 6",
+   "answer_lang": "text"
+  },
+  {
+   "title": "가변 인자 함수",
+   "difficulty": "어려움",
+   "topic": "가변 인자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdarg.h>\nint sum(int n, ...) {\n    va_list ap;\n    int s = 0;\n    va_start(ap, n);\n    for (int i = 0; i < n; i++) s += va_arg(ap, int);\n    va_end(ap);\n    return s;\n}\nint main(void) {\n    printf(\"%d %d %d\\n\", sum(4, 4, 7, 12, 10), sum(2, 7, 30), sum(0));\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "첫 인자 n이 뒤따르는 인자 개수를 알려줘요. va_start, va_arg, va_end로 하나씩 꺼내요.",
+   "answer": "`33 37 0`"
+  }
+ ]
+}

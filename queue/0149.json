@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "동적 배열 할당과 해제",
+   "difficulty": "쉬움",
+   "topic": "malloc, free",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n4\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n = 3;\n    int *a = (int *)__①__;\n    if (__②__) return 1;\n    for (int i = 0; i < n; i++) a[i] = i * i;\n    printf(\"%d\\n\", a[n - 1]);\n    __③__;\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `malloc(sizeof(int) * n)`  ② `a == NULL`  ③ `free(a)`",
+   "explanation": "필요한 바이트 수는 원소 크기 × 개수예요. 할당 실패(NULL)를 검사하고, 다 쓰면 free해요."
+  },
+  {
+   "title": "해제한 메모리 사용",
+   "difficulty": "보통",
+   "topic": "free",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 1부터 3까지 넣은 배열의 합을 구하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n6\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 3);\n    int sum = 0;\n    for (int i = 0; i < 3; i++) a[i] = i + 1;\n    free(a);\n    for (int i = 0; i < 3; i++) sum += a[i];\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "free한 뒤에 a를 읽고 있어요. free(a)를 합을 구한 뒤로 옮겨요.",
+   "answer_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 3);\n    int sum = 0;\n    for (int i = 0; i < 3; i++) a[i] = i + 1;\n    for (int i = 0; i < 3; i++) sum += a[i];\n    free(a);\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "explanation": "해제한 메모리는 다른 용도로 쓰일 수 있어 값이 보장되지 않아요. free 뒤에는 a = NULL로 바꿔 두면 안전해요."
+  },
+  {
+   "title": "realloc으로 늘리기",
+   "difficulty": "보통",
+   "topic": "realloc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    for (int i = 0; i < 4; i++) a[i] = i * i;\n    int *tmp = realloc(a, sizeof(int) * 6);\n    if (tmp == NULL) { free(a); return 1; }\n    a = tmp;\n    for (int i = 4; i < 6; i++) a[i] = -i;\n    for (int i = 0; i < 6; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "realloc은 기존 값을 유지한 채 크기를 바꿔요. 실패하면 NULL을 돌려주므로 임시 포인터로 받아야 원래 메모리를 잃지 않아요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 1 4 9 -4 -5 ",
+   "answer_lang": "text"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "= 와 == 혼동",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자, 관계 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 개수가 0이면 '비어 있음', 아니면 개수를 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n9개\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int count = 9;\n    if (count = 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "`if (count = 0)`은 비교가 아니라 count에 0을 대입하고, 그 값 0이 거짓이 돼요. `==`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int count = 9;\n    if (count == 0)\n        printf(\"비어 있음\\n\");\n    else\n        printf(\"%d개\\n\", count);\n    return 0;\n}\n",
+   "explanation": "대입식도 값을 가져서 컴파일 오류가 나지 않아요. 상수를 왼쪽에 쓰는 습관(0 == count)으로 막을 수도 있어요."
+  },
+  {
+   "title": "비트 연산자",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a = 9, b = 13;\n    printf(\"%d %d %d\\n\", a & b, a | b, a ^ b);\n    printf(\"%d %d\\n\", a << 2, a >> 1);\n    printf(\"%d\\n\", ~a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "2진수로 바꿔서 계산해요. 9 = 1001(2), 13 = 1101(2). <<n은 2^n을 곱하는 것과 같고, ~a는 -(a+1)이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "9 13 4\n36 4\n-10",
+   "answer_lang": "text"
+  },
+  {
+   "title": "비트 연산으로 짝수 판별",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n27 홀수\n29 홀수\n32 짝수\n9 홀수\n7 홀수\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int v[] = {27, 29, 32, 9, 7};\n    for (int i = 0; i < 5; i++) {\n        if ((v[i] __①__) __②__)\n            printf(\"%d 짝수\\n\", v[i]);\n        else\n            printf(\"%d 홀수\\n\", v[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `& 1`  ② `== 0`",
+   "explanation": "홀수는 2진수 맨 오른쪽 비트가 1이에요. x & 1이 0이면 짝수예요."
+  }
+ ]
+}

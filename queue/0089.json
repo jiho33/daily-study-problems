@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "동적 배열 할당과 해제",
+   "difficulty": "쉬움",
+   "topic": "malloc, free",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n36\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n = 7;\n    int *a = (int *)__①__;\n    if (__②__) return 1;\n    for (int i = 0; i < n; i++) a[i] = i * i;\n    printf(\"%d\\n\", a[n - 1]);\n    __③__;\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `malloc(sizeof(int) * n)`  ② `a == NULL`  ③ `free(a)`",
+   "explanation": "필요한 바이트 수는 원소 크기 × 개수예요. 할당 실패(NULL)를 검사하고, 다 쓰면 free해요."
+  },
+  {
+   "title": "연결 리스트의 길이와 합",
+   "difficulty": "보통",
+   "topic": "연결 리스트",
+   "type": "함수 작성",
+   "question": "연결 리스트의 노드 값 합을 돌려주고, 노드 개수는 *len에 저장하는 함수 `int list_sum(Node *head, int *len)`을 작성하시오. 노드는 `typedef struct node { int data; struct node *next; } Node;`예요.\n\n아래 main()으로 실행했을 때 출력이 다음과 같아야 해요.\n```text\n7 20\n```\n",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct node { int data; struct node *next; } Node;\n\n/* 여기에 함수를 작성하세요 */\n\nint main(void) {\n    int v[] = {1, 2, 6, 3, 2, 1, 5};\n    Node *head = NULL;\n    for (int i = 0; i < (int)(sizeof(v) / sizeof(v[0])); i++) {\n        Node *n = malloc(sizeof(Node));\n        n->data = v[i];\n        n->next = head;\n        head = n;\n    }\n    int len;\n    int s = list_sum(head, &len);\n    printf(\"%d %d\\n\", len, s);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "예시 답안이에요. 같은 결과가 나오면 다른 방법도 정답이에요.",
+   "answer_code": "int list_sum(Node *head, int *len) {\n    int s = 0;\n    *len = 0;\n    for (Node *p = head; p != NULL; p = p->next) {\n        s += p->data;\n        (*len)++;\n    }\n    return s;\n}\n",
+   "explanation": "head부터 p = p->next로 따라가다 NULL이 되면 끝이에요. (*len)++처럼 괄호를 꼭 써야 해요."
+  },
+  {
+   "title": "realloc으로 늘리기",
+   "difficulty": "보통",
+   "topic": "realloc",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = malloc(sizeof(int) * 4);\n    for (int i = 0; i < 4; i++) a[i] = i * i;\n    int *tmp = realloc(a, sizeof(int) * 8);\n    if (tmp == NULL) { free(a); return 1; }\n    a = tmp;\n    for (int i = 4; i < 8; i++) a[i] = -i;\n    for (int i = 0; i < 8; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "realloc은 기존 값을 유지한 채 크기를 바꿔요. 실패하면 NULL을 돌려주므로 임시 포인터로 받아야 원래 메모리를 잃지 않아요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "0 1 4 9 -4 -5 -6 -7 ",
+   "answer_lang": "text"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "scanf에서 빠진 &",
+   "difficulty": "쉬움",
+   "topic": "scanf, 주소 연산자",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 두 정수를 입력받아 합을 출력하려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n53\n```\n키보드 입력:\n```text\n10 43\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", a, b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "scanf에는 값을 저장할 변수의 주소를 넘겨야 해요. `&a, &b`로 고쳐요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+   "explanation": "주소 대신 쓰레기 값을 주소로 쓰게 되어 프로그램이 죽거나 엉뚱한 곳에 써요."
+  },
+  {
+   "title": "printf 변환 명세",
+   "difficulty": "보통",
+   "topic": "printf 형식",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n[  992][992  ]\n[28.9][   28.92]\n[Y][89]\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int i = 992;\n    double f = 28.921;\n    char c = 'Y';\n    printf(\"[%5d][__①__]\\n\", i, i);\n    printf(\"[%.1f][__②__]\\n\", f, f);\n    printf(\"__③__\\n\", c, c);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `%-5d`  ② `%8.2f`  ③ `[%c][%d]`",
+   "explanation": "%-5d는 5칸 왼쪽 정렬, %8.2f는 전체 8칸에 소수점 아래 2자리예요. 문자를 %d로 찍으면 아스키 코드가 나와요."
+  },
+  {
+   "title": "실수 출력 자릿수",
+   "difficulty": "보통",
+   "topic": "printf 형식 지정자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    double v = 96.946;\n    printf(\"[%8.2f]\\n\", v);\n    printf(\"[%-8.1f]\\n\", v);\n    printf(\"[%.0f]\\n\", v);\n    printf(\"[%f]\\n\", v);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "%8.2f는 전체 8칸에 소수점 아래 2자리(반올림), %.0f는 정수 부분만(반올림), %f는 기본 소수점 아래 6자리예요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "[   96.95]\n[96.9    ]\n[97]\n[96.946000]",
+   "answer_lang": "text"
+  }
+ ]
+}

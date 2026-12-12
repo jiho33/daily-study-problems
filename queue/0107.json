@@ -1,0 +1,40 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "축약 대입 연산자",
+   "difficulty": "쉬움",
+   "topic": "대입 연산자",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int x = 7;\n    x += 8;\n    printf(\"%d \", x);\n    x *= 3;\n    printf(\"%d \", x);\n    x %= 4;\n    printf(\"%d \", x);\n    x -= 2;\n    printf(\"%d\\n\", x);\n    x *= 2 + 3;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "x op= y는 x = x op y와 같아요. 마지막 x *= 2 + 3은 오른쪽 전체가 먼저 계산돼서 x = x * (2 + 3)이에요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "15 45 1 -1\n-5",
+   "answer_lang": "text"
+  },
+  {
+   "title": "비트 연산으로 짝수 판별",
+   "difficulty": "보통",
+   "topic": "비트 연산",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n34 짝수\n35 홀수\n8 짝수\n17 홀수\n3 홀수\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int v[] = {34, 35, 8, 17, 3};\n    for (int i = 0; i < 5; i++) {\n        if ((v[i] __①__) __②__)\n            printf(\"%d 짝수\\n\", v[i]);\n        else\n            printf(\"%d 홀수\\n\", v[i]);\n    }\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `& 1`  ② `== 0`",
+   "explanation": "홀수는 2진수 맨 오른쪽 비트가 1이에요. x & 1이 0이면 짝수예요."
+  },
+  {
+   "title": "연산자 우선순위와 결합성",
+   "difficulty": "보통",
+   "topic": "우선순위, 결합성",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오.",
+   "code": "#include <stdio.h>\nint main(void) {\n    int r1 = 3 + 4 * 9 % 3;\n    int r2 = (3 + 4) * 9 % 3;\n    int r3 = 11 - 3 - 4;\n    int r4 = 11 / 3 * 3;\n    printf(\"%d %d %d %d\\n\", r1, r2, r3, r4);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "*, /, %가 +, -보다 먼저예요. 우선순위가 같으면 왼쪽부터 계산해요.",
+   "answer": "`3 0 4 9`"
+  }
+ ]
+}

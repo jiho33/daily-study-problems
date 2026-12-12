@@ -1,0 +1,41 @@
+{
+ "course": "C언어",
+ "problems": [
+  {
+   "title": "포인터로 두 값 바꾸기",
+   "difficulty": "쉬움",
+   "topic": "참조에 의한 호출",
+   "type": "빈칸 채우기",
+   "question": "실행 결과가 아래와 같도록 빈칸을 채우시오.\n```text\n61 29\n```\n",
+   "code": "#include <stdio.h>\nvoid swap(__①__) {\n    int t = *x;\n    __②__\n    *y = t;\n}\nint main(void) {\n    int a = 29, b = 61;\n    swap(__③__);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "① `int *x, int *y`  ② `*x = *y;`  ③ `&a, &b`",
+   "explanation": "주소를 넘기고 함수 안에서 간접 참조로 바꿔야 main의 변수가 바뀌어요."
+  },
+  {
+   "title": "가리키는 곳이 없는 포인터",
+   "difficulty": "쉬움",
+   "topic": "포인터 초기화",
+   "type": "버그 찾기",
+   "question": "다음 프로그램은 포인터를 통해 n에 81을 넣으려고 하지만 의도대로 동작하지 않아요. 잘못된 곳을 찾아 고치시오.\n\n의도한 출력:\n```text\n81\n```\n",
+   "code": "#include <stdio.h>\nint main(void) {\n    int *p = NULL;\n    int n;\n    *p = 81;\n    n = *p;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "lang": "c",
+   "answer": "p가 아무 변수도 가리키지 않아(NULL) *p에 값을 넣으면 실행 오류가 나요. 먼저 `int *p = &n;`처럼 주소를 넣어요.",
+   "answer_code": "#include <stdio.h>\nint main(void) {\n    int n;\n    int *p = &n;\n    *p = 81;\n    n = *p;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "explanation": "포인터는 간접 참조하기 전에 반드시 유효한 주소를 담고 있어야 해요."
+  },
+  {
+   "title": "char 포인터로 int 들여다보기",
+   "difficulty": "어려움",
+   "topic": "포인터 자료형",
+   "type": "출력 예측",
+   "question": "다음 프로그램의 출력 결과를 쓰시오. (리틀 엔디언 PC 기준)",
+   "code": "#include <stdio.h>\nint main(void) {\n    int n = 0x7a797877;\n    unsigned char *c = (unsigned char *)&n;\n    for (int i = 0; i < 4; i++) printf(\"%02x \", c[i]);\n    printf(\"\\n%c\\n\", c[0]);\n    return 0;\n}\n",
+   "lang": "c",
+   "explanation": "char 포인터는 1바이트씩 읽어요. 실습 환경(x86)은 리틀 엔디언이라 낮은 바이트가 앞 주소에 있어서 거꾸로 보여요.",
+   "answer": "아래와 같아요.",
+   "answer_code": "77 78 79 7a \nw",
+   "answer_lang": "text"
+  }
+ ]
+}
