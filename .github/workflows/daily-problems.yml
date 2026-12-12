@@ -2,10 +2,10 @@ name: 매일 연습문제 올리기
 
 on:
   schedule:
-    # GitHub cron은 UTC 기준이에요. 22:00 UTC = 한국시간 다음 날 07:00.
+    # 한국시간 9~22시(UTC 0~13시)에 매시간 깨어나고, 스크립트가 그날의 랜덤 시각에 한 번만 올려요.
     # GitHub 사정으로 몇 분~1시간쯤 늦게 돌 수 있어요.
-    - cron: "0 22 * * *"
-  workflow_dispatch: {}   # Actions 탭에서 "Run workflow"로 바로 돌려 보기
+    - cron: "7 0-13 * * *"
+  workflow_dispatch: {}   # Actions 탭에서 "Run workflow"를 누르면 시각과 상관없이 바로 올림
 
 permissions:
   contents: write         # 문제를 커밋·푸시하려면 필요
@@ -17,12 +17,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 75   # 그날 시각까지 최대 1시간 기다려요
     steps:
       - uses: actions/checkout@v4
 
       - name: 오늘 문제 꺼내기
-        run: python3 scripts/publish_next.py
+        id: publish
+        run: python3 scripts/publish_next.py ${{ github.event_name == 'workflow_dispatch' && '--now' || '' }}
 
       - name: 커밋하고 푸시
         env:
@@ -30,6 +31,7 @@ jobs:
           # 기본값은 실행한 계정의 noreply 주소(계정에 자동 연결됨).
           COMMIT_NAME: ${{ vars.COMMIT_NAME || github.actor }}
           COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL || format('{0}+{1}@users.noreply.github.com', github.actor_id, github.actor) }}
+          COMMIT_MESSAGE: ${{ steps.publish.outputs.message }}
         run: |
           git config user.name "$COMMIT_NAME"
           git config user.email "$COMMIT_EMAIL"
@@ -38,5 +40,6 @@ jobs:
             echo "올릴 문제가 없어서 커밋하지 않아요."
             exit 0
           fi
-          git commit -m "연습문제 추가: $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git commit -m "${COMMIT_MESSAGE:-연습문제 추가: $(TZ=Asia/Seoul date +%Y-%m-%d)}"
+          git pull --rebase --quiet
           git push
