@@ -3,7 +3,7 @@
 
 - 워크플로는 한국시간 9~22시에 매시간 돌고, 이 스크립트가 날짜마다 랜덤으로 정해진
   시각이 됐을 때 하루에 한 번만 올립니다. 그 시각이 이번 시간 안이면 그 분까지 기다립니다.
-- 문서 형식(제목, 배치, 정답 위치)과 커밋 메시지도 날짜마다 랜덤으로 고릅니다.
+- 문서 제목과 커밋 메시지는 '연습문제 날짜' 하나로 고정입니다.
 
 queue 파일 형식
   0001.json     {"course": "C언어", "problems": [{"title", "difficulty", "topic", "type",
@@ -34,11 +34,7 @@ MARKER = PROBLEMS / ".last_published"
 TZ = ZoneInfo("Asia/Seoul")
 EARLIEST_HOUR, LATEST_HOUR = 9, 22
 
-COMMIT_MESSAGES = [
-    "{course} 문제 풀이 추가", "{course} 연습 {date}", "오늘의 {course} 문제",
-    "{course} 복습 문제", "add {course} practice ({date})", "{course}: daily problems",
-    "{course} 코드 문제 정리", "{date} {course} 연습문제", "{course} 문제 3개 추가",
-]
+COMMIT_MESSAGE = "연습문제 {date}"
 
 
 def day_rng(day: dt.date) -> random.Random:
@@ -73,39 +69,12 @@ def answer_text(p: dict) -> str:
     return out
 
 
-def render(course: str, day: dt.date, items: list[dict], r: random.Random) -> str:
-    title = r.choice([
-        f"# {course} 연습문제 · {day.isoformat()}", f"# {day:%Y.%m.%d} {course}",
-        f"# 오늘의 {course} 문제 ({day:%m/%d})", f"# {course} Daily Practice - {day.isoformat()}",
-        f"# {day.isoformat()} / {course} 코드 문제",
-    ])
-    style = r.choice(["details", "answers_bottom", "table_details", "numbered_bottom"])
-    head = [title, ""]
-    if style == "table_details":
-        head += ["| # | 유형 | 주제 | 난이도 |", "|---|---|---|---|"]
-        head += [f"| {i} | {p.get('type', '-')} | {p.get('topic', '-')} | {p.get('difficulty', '-')} |"
-                 for i, p in enumerate(items, 1)]
-        head.append("")
-    if r.random() < 0.5:
-        head += [r.choice(["> 먼저 직접 풀고 정답을 확인하세요.", "> 컴파일러 없이 머리로 먼저 풀어 보기.",
-                           "> 다 풀었으면 직접 컴파일해서 확인해 보세요."]), ""]
-
-    blocks, answers = [], []
+def render(day: dt.date, items: list[dict]) -> str:
+    blocks = [f"# 연습문제 {day.isoformat()}\n"]
     for i, p in enumerate(items, 1):
-        name = p.get("title") or p.get("topic") or f"문제 {i}"
-        if style in ("details", "table_details"):
-            h = r.choice([f"## {i}. {name}", f"### 문제 {i}: {name}", f"## Q{i}. {name}"])
-            meta = f"*{p.get('type', '문제')} · 난이도: {p.get('difficulty', '-')}*\n\n" if style == "details" else ""
-            blocks.append(f"{h}\n\n{meta}{p['question']}\n{code_block(p)}\n<details>\n<summary>정답 보기</summary>\n\n"
-                          f"{answer_text(p)}\n\n</details>\n")
-        else:
-            h = f"## {i}. {name}" if style == "answers_bottom" else f"**{i}.** {name} ({p.get('difficulty', '-')})"
-            blocks.append(f"{h}\n\n{p['question']}\n{code_block(p)}")
-            answers.append(f"### {i}번\n\n{answer_text(p)}\n")
-    body = "\n".join(head) + "\n" + "\n".join(blocks)
-    if answers:
-        body += "\n---\n\n## " + r.choice(["정답과 해설", "풀이", "Answers"]) + "\n\n" + "\n".join(answers)
-    return body.rstrip() + "\n"
+        blocks.append(f"## {i}. {p.get('title') or p.get('topic') or '문제'}\n\n{p['question']}\n{code_block(p)}")
+    answers = [f"### {i}\n\n{answer_text(p)}\n" for i, p in enumerate(items, 1)]
+    return ("\n".join(blocks) + "\n---\n\n## 정답\n\n" + "\n".join(answers)).rstrip() + "\n"
 
 
 # ------------------------------------------------------------------ 저장
@@ -172,17 +141,16 @@ def main() -> int:
         return 0
 
     src = items[0]
-    r = day_rng(today)
     if src.suffix == ".json":
         data = json.loads(src.read_text(encoding="utf-8"))
         course = data["course"]
-        text = render(course, today, data["problems"], r)
+        text = render(today, data["problems"])
     else:
         course = src.stem.split("_", 1)[1] if "_" in src.stem else "기타"
         body = src.read_text(encoding="utf-8").strip()
         if body.startswith("# "):
             body = body.split("\n", 1)[1].strip() if "\n" in body else ""
-        text = f"# {course} 연습문제 · {today.isoformat()}\n\n{body}\n"
+        text = f"# 연습문제 {today.isoformat()}\n\n{body}\n"
 
     dst = target_path(course, today)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -190,7 +158,7 @@ def main() -> int:
     src.unlink()
     MARKER.write_text(today.isoformat() + "\n")
     write_index(len(items) - 1)
-    msg = r.choice(COMMIT_MESSAGES).format(course=course, date=today.isoformat())
+    msg = COMMIT_MESSAGE.format(date=today.isoformat())
     set_output("message", msg)
     print(f"{src.name} -> {dst.relative_to(ROOT)}  커밋 메시지: {msg}")
     return 0

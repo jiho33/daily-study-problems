@@ -40,6 +40,6 @@ jobs:
             echo "올릴 문제가 없어서 커밋하지 않아요."
             exit 0
           fi
-          git commit -m "${COMMIT_MESSAGE:-연습문제 추가: $(TZ=Asia/Seoul date +%Y-%m-%d)}"
+          git commit -m "${COMMIT_MESSAGE:-연습문제 $(TZ=Asia/Seoul date +%Y-%m-%d)}"
           git pull --rebase --quiet
           git push
